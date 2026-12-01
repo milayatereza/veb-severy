@@ -16,6 +16,13 @@
 Иконки на кнопках владелица убрала намеренно (хотя в lab7.pdf есть пункт «кнопкам использовать текст и подходящие иконки»). Кнопку «Войти через Госуслуги» не возвращать.
 В lab1_solution нет живого примера `:disabled` (правило в CSS есть, элемента нет).
 
+## ГОТОВОЕ РЕШЕНИЕ ЛАБЫ 2: папка `lab2_solution/` (= lab1_solution + flex/grid)
+Критерии: `lab2_flexbox_grid/*.md` (прокомментировать, как задана сетка, свойства контейнера и элемента) и lab5.pdf (display:flex, выравнивание, относительные единицы, разные способы задания цветов, пути). Всё закомментировано в `css/style.css`, блок «Лаба 2».
+- flex: меню (`nav ul`), варианты ответа (`.options`), кнопки (`.buttons`), карточка (`.survey-card`, column)
+- grid: каталог анкет `.survey-grid` (2 колонки, `grid-column: 1 / -1` у широкой карточки)
+- цвета: имя (white), HEX, RGB, RGBA (тень), HSL, HSLA; единицы: rem, em, %, vh
+- пути: относительные (`css/`, `img/`) и абсолютный URL (Google Fonts, GitVerse). Валидатор: 0 ошибок.
+
 ## Лаба 1 (veb_labs1/lab1_page_layout): статус по пунктам
 - [x] Лаба 3, основы CSS: шрифт Nunito (Google Fonts, кириллица), font-size/weight, line-height, text-align, color, background-color, text-decoration, border/border-radius, normalize.css + style.css
 - [x] Лаба 4, позиционирование: `box-sizing: border-box`, max-width/min-height, relative + absolute (значок `.badge` в карточке), fixed (footer), z-index
