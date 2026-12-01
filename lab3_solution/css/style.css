@@ -1,0 +1,584 @@
+/* ---- :root — корень документа (<html>); тут храним CSS-переменные ---- */
+:root {
+  --accent: #c2185b;          /* основной розовый */
+  --accent-dark: #a80a59;     /* для заголовков и hover */
+  --accent-darker: #78063f;   /* самый тёмный */
+  --border-color: #f3c1d6;    /* цвет рамок */
+  --bg: #fdf6f9;              /* фон страницы */
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;  
+}
+
+body {
+  font-family: "Nunito", Arial, sans-serif;
+  font-size: 1.125rem;   /* rem: 1.125 от размера шрифта страницы (≈18px) */
+  line-height: 1.5;
+  color: #333;   /* HEX */
+  background-color: var(--bg);
+  padding-bottom: 4rem;   /* место под fixed-футер */   
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+h1 {
+  color: var(--accent-darker);
+  text-align: center;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+h2 {
+  color: var(--accent-dark);
+  font-size: 1.6rem;
+  margin: 0 0 0.75rem;
+}
+
+img {
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  max-width: 100%;        
+  height: auto;
+}
+
+.card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);   
+  border-radius: 1em;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  min-height: 7.5rem;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(194, 24, 91, 0.12);   /* RGBA: розовая тень, 12% непрозрачности */
+}
+
+footer {
+  text-align: center;
+  color: #60555f;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--bg);
+  border-top: 1px solid var(--border-color);
+  z-index: 10;
+}
+
+footer p {
+  margin: 0;
+  padding: 0.75em;
+}
+
+main {
+  width: 90%;             /* % от ширины родителя */
+  max-width: 56rem;
+  min-height: 60vh;       /* vh: 60% высоты окна */
+  margin: 0 auto;
+}
+
+.badge {
+  position: absolute;    
+  top: 0.75rem;
+  right: 0.75rem;
+  background-color: var(--accent);
+  color: white;   /* имя цвета */
+  border-radius: 12px;
+  padding: 4px 12px;
+  z-index: 1;             
+}
+
+ol {
+  margin: 0;               
+  padding-left: 24px;
+}
+
+header {
+  padding: 1.5rem 1rem 1rem;
+}
+
+nav {
+  margin-bottom: 1.25rem;
+}
+
+.photo {
+  margin: 0;
+  max-width: 275px;      /* реальная ширина файла, чтобы не растягивать */
+}
+
+.photo img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;     
+}
+
+figcaption {
+  font-size: 0.85em;
+  color: #60555f;
+  margin-top: 0.5em;
+}
+
+fieldset {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  margin: 0 0 20px;
+  padding: 16px;
+}
+
+legend {
+  font-weight: 700;
+  color: var(--accent-dark);
+  padding: 0 8px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field-title {
+  display: block;
+  font-weight: 700;
+}
+
+label {
+  display: block;       /* подпись на своей строке */
+  margin-bottom: 4px;
+}
+
+.input {
+  width: 100%;
+  padding: 10px;
+  font: inherit;        /* взять шрифт у страницы, а не стандартный браузерный */
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: rgb(51, 51, 51);   /* RGB */
+}
+
+.btn {
+  font: inherit;
+  color: #ffffff;
+  background-color: var(--accent);
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  color: var(--accent);
+  background-color: #ffffff;
+  border: 1px solid var(--accent);
+}
+
+/* ---- ::selection: свой цвет выделения текста ---- */
+::selection {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+/* ---- ссылки: порядок LVHA — link, visited, hover, active; потом focus ---- */
+a:link {
+  color: var(--accent);
+}
+
+a:visited {
+  color: #7b1fa2;               /* посещённая ссылка — фиолетовая */
+}
+
+a:hover {
+  color: var(--accent-darker);
+  text-decoration: underline;
+}
+
+a:active {
+  color: var(--accent);
+}
+
+a:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---- кнопки ---- */
+.btn:hover {
+  background-color: var(--accent-dark);
+}
+
+.btn:active {
+  transform: translateY(2px);      /* кнопка «нажимается» вниз */
+}
+
+.btn:focus {
+  outline: 3px solid hsla(336, 70%, 76%, 0.6);   /* HSLA: HSL + прозрачность */
+}
+
+.btn-secondary:hover {
+  background-color: hsl(336, 62%, 96%);   /* HSL: тон, насыщенность, светлота */
+}
+
+/* ---- поля формы ---- */
+.input::placeholder {
+  color: #b08aa0;
+  font-style: italic;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--border-color);
+}
+
+.input:required {
+  border-left: 4px solid var(--accent);  /* обязательные поля с акцентом слева */
+}
+
+/* ---- звёздочка у подписи обязательного поля (::after) ---- */
+.field:has(.input:required) > label::after {
+  content: " *";
+  color: var(--accent);
+}
+
+/* ---- отмеченные галочки и переключатели: подпись вычеркнута ---- */
+label:has(input:checked) {
+  text-decoration: line-through;
+  color: #8a7a85;
+}
+
+/* ---- ::before: цветок перед заголовком раздела ---- */
+h2::before {
+  content: "✿ ";
+  color: var(--accent);
+}
+
+/* ---- чётные и нечётные пункты списка ---- */
+ol li:nth-child(odd) {
+  color: var(--accent-darker);
+}
+
+ol li:nth-child(even) {
+  color: var(--accent-dark);
+  font-style: italic;
+}
+
+
+
+/* ---- ::first-letter: буква-«буквица» у первого абзаца ---- */
+#about p::first-letter {
+  font-size: 1.8em;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ---- ::first-line: первая строка абзаца жирнее ---- */
+#about p::first-line {
+  font-weight: 600;
+}
+
+/* ---- ::marker: цвет и вес номера в нумерованном списке ---- */
+ol li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---- группа type: считаем только <p> среди соседей ---- */
+#contacts p:first-of-type {
+  font-weight: 700;
+}
+
+#contacts p:last-of-type {
+  margin-bottom: 0;
+}
+
+/* ---- :disabled / :enabled ---- */
+.btn:disabled {
+  background-color: #cfc3ca;
+  color: #6b5f66;
+  cursor: not-allowed;
+}
+
+.btn:enabled {
+  cursor: pointer;
+}
+
+/* ---- внешняя ссылка: стрелка через ::after, чтобы было видно, что откроется другой сайт ---- */
+a.external::after {
+  content: " ↗";
+  font-size: 0.9em;
+}
+
+
+/* ================= Лаба 2: flexbox и grid ================= */
+
+/* ---------- 1. FLEX: меню (nav ul) ----------
+   Как задано: display: flex делает <ul> флекс-контейнером,
+   а его <li> — флекс-элементами; они встают в ряд.
+   Свойства КОНТЕЙНЕРА (ul):
+     display: flex          — включает flexbox
+     flex-direction: row    — главная ось горизонтальная (по умолчанию)
+     justify-content        — выравнивание по главной оси (center — по центру)
+     align-items            — выравнивание по поперечной оси
+     flex-wrap: wrap        — пункты переносятся на новую строку, если не помещаются
+     gap                    — расстояние между элементами
+   Свойства ЭЛЕМЕНТА (li):
+     flex: 0 1 auto         — grow, shrink, basis: не растягивается */
+nav ul {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav li {
+  flex: 0 1 auto;
+}
+
+/* ---------- 2. FLEX: варианты ответа в форме (.options) и кнопки (.buttons) ----------
+   Контейнер: flex + flex-wrap + gap — переключатели стоят в ряд и переносятся.
+   Элемент (label): margin-bottom обнуляем, чтобы ряд был ровным. */
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.options label {
+  margin-bottom: 0;
+}
+
+/* кнопки в ряд; align-items: center выравнивает их по вертикали */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* ---------- 3. GRID: каталог анкет (.survey-grid) ----------
+   Как задана сетка: display: grid делает контейнер гридом,
+   grid-template-columns: repeat(2, 1fr) создаёт 2 колонки равной ширины
+   (fr — доля свободного места), строки создаются сами по числу карточек.
+   Свойства КОНТЕЙНЕРА (.survey-grid):
+     display: grid
+     grid-template-columns  — сколько колонок и какой они ширины
+     gap                    — промежутки между строками и колонками
+   Свойства ЭЛЕМЕНТА (карточка внутри грида):
+     grid-column: 1 / -1    — последняя карточка занимает все колонки
+                              (от первой линии до последней) */
+.survey-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.survey-card--wide {
+  grid-column: 1 / -1;
+}
+
+/* ---------- 4. FLEX внутри GRID: сама карточка (.survey-card) ----------
+   Карточка — флекс-контейнер с вертикальной главной осью:
+     flex-direction: column — элементы идут сверху вниз
+     align-items: flex-start — по поперечной оси (горизонтали) прижаты влево
+   Элемент .meta получает margin-top: auto — уходит к низу карточки,
+   поэтому в карточках разной высоты нижние строки на одном уровне. */
+.survey-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 0;      /* отступ между карточками задаёт gap грида */
+}
+
+.survey-card h3 {
+  margin: 0 0 0.5rem;
+  color: var(--accent-dark);
+}
+
+.survey-card p {
+  margin: 0 0 0.75rem;
+}
+
+.meta {
+  margin-top: auto;
+  font-size: 0.85em;
+  color: #60555f;
+}
+
+/* на узком экране одна колонка */
+@media (max-width: 40rem) {
+  .survey-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================================================
+   ЛАБА 3 (lab9.pdf): фон, градиенты, тени, переходы, анимации
+   ===================================================================== */
+
+/* ---- фоновое изображение + обязательный background-color ----
+   Если картинка (градиент) не загрузится, останется запасной цвет. */
+header {
+  background-image: linear-gradient(to right, #fce4ec, #fdf6f9);
+  background-color: #fce4ec;      /* цвет для элемента с фоновым изображением */
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* ---- transition: плавное изменение свойств при :hover ----
+   Пишем transition в БАЗОВОМ правиле элемента (не в :hover),
+   тогда плавно и включается, и выключается эффект. */
+a {
+  transition: color 0.3s ease;
+}
+
+.btn,
+.btn-secondary {
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.survey-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.survey-card:hover {
+  transform: translateY(-4px);                          /* карточка приподнимается */
+  box-shadow: 0 8px 20px rgba(194, 24, 91, 0.25);       /* и тень становится сильнее */
+}
+
+/* ---- тени на странице с формой ---- */
+fieldset {
+  box-shadow: 0 4px 12px rgba(194, 24, 91, 0.15);       /* box-shadow: тень блока */
+}
+
+legend,
+.card h2 {
+  text-shadow: 1px 1px 2px rgba(194, 24, 91, 0.3);      /* text-shadow: тень текста */
+}
+
+.input {
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);      /* внутренняя тень поля */
+}
+
+/* ---- карточка с loader на главной ----
+   Сначала виден крутящийся индикатор, через 3 секунды он плавно
+   исчезает, а на его месте появляется содержимое карточки. */
+.loader-card {
+  position: relative;       /* чтобы loader-box позиционировать внутри карточки */
+  min-height: 140px;
+}
+
+.loader-box {
+  position: absolute;
+  inset: 0;                 /* растянуть на всю карточку */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  border-radius: 12px;
+  animation: loader-hide 0.6s ease 3s forwards;   /* через 3 с исчезает и остаётся прозрачным */
+}
+
+.loader {
+  width: 48px;
+  height: 48px;
+  border: 5px solid var(--border-color);
+  border-top-color: var(--accent);                /* один цвет рамки другой — получается «дуга» */
+  border-radius: 50%;
+  animation: loader-spin 1s linear infinite;      /* бесконечное вращение */
+}
+
+.loader-content {
+  opacity: 0;
+  animation: loader-show 0.6s ease 3s forwards;   /* появляется, когда loader исчезает */
+}
+
+@keyframes loader-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loader-hide {
+  to { opacity: 0; visibility: hidden; }          /* visibility, чтобы loader не мешал кликам */
+}
+
+@keyframes loader-show {
+  to { opacity: 1; }
+}
+
+/* ---- страница demo.html ---- */
+.demo-box {
+  height: 120px;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  color: #ffffff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* градиенты */
+.grad-linear {
+  background-image: linear-gradient(to right, #c2185b, #ff9800);          /* по прямой */
+  background-color: #c2185b;
+}
+
+.grad-radial {
+  background-image: radial-gradient(circle, #ffeb3b, #e91e63);            /* от центра */
+  background-color: #e91e63;
+}
+
+.grad-conic {
+  background-image: conic-gradient(#c2185b, #ff9800, #4caf50, #2196f3, #c2185b);   /* по кругу */
+  background-color: #c2185b;
+}
+
+/* сцена для 3D: perspective задаём у РОДИТЕЛЯ */
+.demo-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.demo-scene {
+  perspective: 500px;
+}
+
+.demo-item {
+  width: 120px;
+  height: 80px;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.9rem;
+  transition: transform 0.6s ease, background-color 0.6s ease, border-radius 0.6s ease;
+}
+
+/* 2D-преобразования (по наведению) */
+.rotate2d:hover { transform: rotate(15deg); }                     /* поворот */
+.scale2d:hover  { transform: scale(1.3) translateX(10px); }       /* увеличение и сдвиг */
+
+/* 3D-преобразования (по наведению) */
+.rotate3d:hover { transform: rotateY(60deg); }                    /* поворот вокруг вертикальной оси */
+.flip3d:hover   { transform: rotateX(180deg); }                   /* переворот вокруг горизонтальной оси */
+
+/* transition: два примера */
+.trans-color:hover {
+  background-color: #2196f3;      /* плавная смена цвета */
+}
+
+.trans-shape:hover {
+  border-radius: 50%;             /* прямоугольник плавно становится овалом */
+  width: 160px;
+}

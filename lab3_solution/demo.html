@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Демо CSS — Сервис анкетирования</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Сервис анкетирования</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="index.html#about">О сервисе</a></li>
+        <li><a href="index.html#steps">Как это работает</a></li>
+        <li><a href="index.html#contacts">Контакты</a></li>
+        <li><a href="form.html">Регистрация</a></li>
+        <li><a href="demo.html">Демо CSS</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Градиенты</h2>
+      <div class="demo-box grad-linear">Линейный</div>
+      <div class="demo-box grad-radial">Радиальный</div>
+      <div class="demo-box grad-conic">Конический</div>
+    </section>
+
+    <section class="card">
+      <h2>2D-преобразования</h2>
+      <p>Наведите курсор на блок.</p>
+      <div class="demo-row">
+        <div class="demo-item rotate2d">rotate</div>
+        <div class="demo-item scale2d">scale + translate</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3D-преобразования</h2>
+      <p>Наведите курсор на блок.</p>
+      <div class="demo-row">
+        <div class="demo-scene"><div class="demo-item rotate3d">rotateY</div></div>
+        <div class="demo-scene"><div class="demo-item flip3d">rotateX</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Переходы transition</h2>
+      <p>Наведите курсор на блок.</p>
+      <div class="demo-row">
+        <div class="demo-item trans-color">смена цвета</div>
+        <div class="demo-item trans-shape">смена формы</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Сервис анкетирования</p>
+  </footer>
+</body>
+</html>

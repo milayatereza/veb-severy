@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сервис анкетирования</title>
+
+  <!-- шрифты подключаю ПЕРЕД стилями -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+
+  <!-- сначала normalize, потом мои стили (они должны переопределять) -->
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Сервис анкетирования</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="index.html#about">О сервисе</a></li>
+        <li><a href="index.html#steps">Как это работает</a></li>
+        <li><a href="index.html#contacts">Контакты</a></li>
+        <li><a href="form.html">Регистрация</a></li>
+        <li><a href="demo.html">Демо CSS</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about" class="card">
+      <h2>О сервисе</h2>
+      <span class="badge">Бесплатно</span>
+      <p>Создавайте анкеты, отправляйте их пользователям и получайте ответы в одном месте.</p>
+      <figure class="photo">
+        <img src="img/survey.jpg" alt="Пять котят сидят в плетёной корзине" width="275" height="200">
+        <figcaption>Так будет выглядеть ваша анкета</figcaption>
+      </figure>
+    </section>
+
+    <section class="card loader-card">
+      <!-- loader виден 3 секунды, потом исчезает и показывается содержимое -->
+      <div class="loader-box"><div class="loader"></div></div>
+      <div class="loader-content">
+        <h2>Новое в сервисе</h2>
+        <p>Теперь результаты анкет можно смотреть сразу после отправки.</p>
+      </div>
+    </section>
+
+    <section id="surveys">
+      <h2>Доступные анкеты</h2>
+      <div class="survey-grid">
+        <article class="card survey-card">
+          <h3>Кино</h3>
+          <p>Какие фильмы и жанры вы любите.</p>
+          <span class="meta">5 вопросов</span>
+        </article>
+        <article class="card survey-card">
+          <h3>Музыка</h3>
+          <p>Расскажите, что вы слушаете в дороге, на работе и дома, и какие исполнители вам ближе всего.</p>
+          <span class="meta">6 вопросов</span>
+        </article>
+        <article class="card survey-card">
+          <h3>Животные</h3>
+          <p>Есть ли у вас питомец.</p>
+          <span class="meta">4 вопроса</span>
+        </article>
+        <article class="card survey-card survey-card--wide">
+          <h3>Отзыв о сервисе</h3>
+          <p>Оцените сервис и расскажите, что стоит улучшить.</p>
+          <span class="meta">3 вопроса</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="steps" class="card">
+      <h2>Как это работает</h2>
+      <ol>
+        <li>Создайте анкету.</li>
+        <li>Отправьте ссылку на неё.</li>
+        <li>Посмотрите результаты.</li>
+      </ol>
+    </section>
+
+    <section id="contacts" class="card">
+      <h2>Контакты</h2>
+      <p>Почта: <a href="mailto:hello@survey.example">hello@survey.example</a></p>
+      <p>Телефон: <a href="tel:+79990000000">+7 (999) 000-00-00</a></p>
+      <p>Исходный код: <a class="external" href="https://gitverse.ru/olesi/veb-survey" target="_blank" rel="noopener">страница проекта на GitVerse</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Сервис анкетирования</p>
+  </footer>
+</body>
+</html>

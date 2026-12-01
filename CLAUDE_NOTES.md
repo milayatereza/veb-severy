@@ -23,6 +23,13 @@
 - цвета: имя (white), HEX, RGB, RGBA (тень), HSL, HSLA; единицы: rem, em, %, vh
 - пути: относительные (`css/`, `img/`) и абсолютный URL (Google Fonts, GitVerse). Валидатор: 0 ошибок.
 
+## ГОТОВОЕ РЕШЕНИЕ ЛАБЫ 3: папка `lab3_solution/` (= lab2_solution + lab9.pdf)
+- `css/style.css`, блок «Лаба 3» (в конце): header с background-image (градиент) + background-color; transition на a, .btn, .btn-secondary, .survey-card (hover); box-shadow/text-shadow на форме (fieldset, legend, .input); loader-карточка на index.html (`.loader-card`, 3 с крутится, потом плавно исчезает и показывается текст — чистый CSS).
+- `demo.html`: линейный/радиальный/конический градиенты, 2 примера 2D, 2 примера 3D, 2 примера transition. Ссылка «Демо CSS» в меню всех страниц.
+- `animation/`: сюжет fish из `veb_labs1/lab3_animation/ответы`, доработан: новые объекты (медуза, краб), лодка плывёт туда-обратно и разворачивается, пузырьки внутри лодки, рыбки 2 и 4 плывут в обратную сторону, краб замирает по :hover. Места правок помечены «НОВОЕ».
+- Валидатор: 0 ошибок (html и css).
+- Скриншоты для проверки делал через playwright (python), файлы открывал по file://.
+
 ## Лаба 1 (veb_labs1/lab1_page_layout): статус по пунктам
 - [x] Лаба 3, основы CSS: шрифт Nunito (Google Fonts, кириллица), font-size/weight, line-height, text-align, color, background-color, text-decoration, border/border-radius, normalize.css + style.css
 - [x] Лаба 4, позиционирование: `box-sizing: border-box`, max-width/min-height, relative + absolute (значок `.badge` в карточке), fixed (footer), z-index
@@ -33,8 +40,6 @@
 - [x] Код загружен на GitHub
 
 ## Что дальше (не начато, выбрать вместе с владелицей)
-- Лаба 2 (flexbox/grid, `lab2_flexbox_grid/*.md`): уже есть grid в `.survey-grid` и flex в `.survey-card`; осталось ПРОКОММЕНТИРОВАТЬ в CSS, как задана сетка, свойства родителя и ребёнка.
-- Лаба 3 (анимация, `lab3_animation`): критерии в `lab9.pdf`, нужно выбрать сюжет из папки `ответы` и существенно изменить.
 - JS (`lab7_js1/js1.pdf`): в проекте уже есть простой js/survey.js и js/thanks.js (показывают ответы анкеты на странице «Спасибо» через sessionStorage). НЕ предусмотрены лабами 1-8; если покажется сложным для защиты, можно убрать вместе с подключением `<script>` и блоком `#result` в thanks.html.
 
 ## Проверка валидатором
