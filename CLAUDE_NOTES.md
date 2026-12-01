@@ -30,6 +30,12 @@
 - Валидатор: 0 ошибок (html и css).
 - Скриншоты для проверки делал через playwright (python), файлы открывал по file://.
 
+## ГОТОВОЕ РЕШЕНИЕ JS-ЛАБЫ: папка `JavaScript_Lab_1/` (по `veb_labs1/lab7_js1/js1.pdf`)
+`index.html` + `script.js` (задания 3.1-6.4, каждое в `{ }`, чтобы имена переменных не конфликтовали) + `otvety.md` (16 контрольных вопросов и пояснения). Результат смотреть в консоли (F12) или `node script.js`.
+В 5.1 и 5.2 использованы простые функции (`checkAccess`, `examResult`), чтобы проверить несколько значений без дублирования кода.
+НЕ сделан отчёт (титульный лист, скриншоты консоли): нужны ФИО и группа владелицы.
+ВАЖНО: `veb-survey/js/*.js` (sessionStorage) не относится к лабам; решения lab1/lab2/lab3_solution без JS.
+
 ## Лаба 1 (veb_labs1/lab1_page_layout): статус по пунктам
 - [x] Лаба 3, основы CSS: шрифт Nunito (Google Fonts, кириллица), font-size/weight, line-height, text-align, color, background-color, text-decoration, border/border-radius, normalize.css + style.css
 - [x] Лаба 4, позиционирование: `box-sizing: border-box`, max-width/min-height, relative + absolute (значок `.badge` в карточке), fixed (footer), z-index
@@ -39,8 +45,8 @@
 - [x] Валидатор: 0 ошибок html и css (проверено W3C vnu, 1 декабря 2026)
 - [x] Код загружен на GitHub
 
-## Что дальше (не начато, выбрать вместе с владелицей)
-- JS (`lab7_js1/js1.pdf`): в проекте уже есть простой js/survey.js и js/thanks.js (показывают ответы анкеты на странице «Спасибо» через sessionStorage). НЕ предусмотрены лабами 1-8; если покажется сложным для защиты, можно убрать вместе с подключением `<script>` и блоком `#result` в thanks.html.
+## Что дальше
+Все лабы из `veb_labs1` выполнены (1, 2, 3, JS). Осталось по желанию: отчёт для JS-лабы (нужны ФИО/группа и скриншоты консоли), выгрузка на хостинг/GitLab mospolytech_web (делает владелица).
 
 ## Проверка валидатором
 ```
