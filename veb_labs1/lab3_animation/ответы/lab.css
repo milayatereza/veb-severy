@@ -1,0 +1,373 @@
+﻿body { 
+    margin: 0;
+    overflow: hidden;
+    height: 100vh;
+    background: 
+        linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+        url('background.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat; 
+}
+
+/* Полка с книгами  */
+.shelf {
+    position: absolute;
+    top: 60px; left: 30px;
+    width: 300px; height: 220px;
+}
+.shelf .board {
+    position: absolute;
+    left: 0; right: 0;
+    height: 12px;
+    background: linear-gradient(#8a5a20, #5a3a10);
+    border-radius: 3px;
+}
+.shelf .board.b1 { top: 0;   }
+.shelf .board.b2 { top: 100px; }
+.shelf .board.b3 { top: 200px; }
+.shelf .book {
+    position: absolute;
+    bottom: 12px;
+    width: 20px;
+    border-radius: 2px;
+    box-shadow: inset -3px 0 4px #00000044;
+}
+.shelf .book.b1 { left: 8px;   height: 80px; background: #b23; }
+.shelf .book.b2 { left: 30px;  height: 75px; background: #29c; }
+.shelf .book.b3 { left: 52px;  height: 85px; background: #3a7; }
+.shelf .book.b4 { left: 74px;  height: 70px; background: #da3; }
+.shelf .book.b5 { left: 96px;  height: 80px; background: #73a; }
+.shelf .book.b6 { left: 118px; height: 90px; background: #a44; }
+.shelf .book.b7 { left: 15px;  height: 80px; background: #2a5; bottom: 112px; }
+.shelf .book.b8 { left: 40px;  height: 75px; background: #a25; bottom: 112px; }
+.shelf .book.b9 { left: 63px;  height: 88px; background: #27a; bottom: 112px; }
+.shelf .book.b10{ left: 88px;  height: 80px; background: #da2; bottom: 112px; }
+.shelf .book.b11{ left: 20px;  height: 78px; background: #3a5; bottom: 212px; }
+.shelf .book.b12{ left: 45px;  height: 82px; background: #a72; bottom: 212px; }
+.shelf .book.b13{ left: 70px;  height: 88px; background: #258; bottom: 212px; }
+
+/* Шестерёнки */
+.gear {
+    position: absolute;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #b88a4a 40%, #8a5a20 60%, #5a3a10 100%);
+    box-shadow: inset 0 0 10px #000, 0 0 15px #000;
+    animation: spin 8s linear infinite;
+}
+.gear::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    background:
+    conic-gradient(#8a5a20 0deg 30deg, transparent 30deg 60deg,
+    #8a5a20 60deg 90deg, transparent 90deg 120deg,
+    #8a5a20 120deg 150deg, transparent 150deg 180deg,
+    #8a5a20 180deg 210deg, transparent 210deg 240deg,
+    #8a5a20 240deg 270deg, transparent 270deg 300deg,
+    #8a5a20 300deg 330deg, transparent 330deg 360deg);
+    border-radius: 50%;
+    z-index: -1;
+}
+.gear::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 22px; height: 22px;
+    background: #3a2416;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: inset 0 0 5px #000;
+}
+.gear.g1 { 
+    top: 100px; 
+    right: 220px; 
+}
+.gear.g2 { 
+    top: 200px; 
+    right: 110px; 
+    animation-direction: reverse; 
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Стол */
+.table {
+    position: absolute;
+    bottom: 200px;
+    left: 65%;              /* Было 50%, теперь правее */
+    transform: translateX(-50%);
+    width: 380px;
+    height: 18px;
+    background: linear-gradient(#8a5a20, #5a3a10);
+    border-radius: 4px;
+    box-shadow: 0 5px 10px #00000066;
+}
+.table::before,
+.table::after {
+    content: '';
+    position: absolute;
+    top: 18px;
+    width: 10px;
+    height: 80px;
+    background: #4a2a10;
+    border-radius: 2px;
+}
+.table::before { left: 25px; }
+.table::after  { right: 25px; }
+
+/* Колбы */
+.flask {
+    position: absolute;
+    bottom: 218px;
+    width: 44px;
+    height: 72px;
+    background: linear-gradient(#a0e8ff33, #40c0ff66);
+    border: 2px solid #9ef;
+    border-top: none;
+    border-radius: 0 0 22px 22px / 0 0 30px 30px;
+    box-shadow: 0 0 15px #6cf, inset 0 0 10px #9ef;
+}
+.flask::before {
+    content: '';
+    position: absolute;
+    top: -18px; left: 50%;
+    transform: translateX(-50%);
+    width: 18px; height: 22px;
+    border: 2px solid #9ef;
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    background: #a0e8ff33;
+}
+.flask .liquid {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 55%;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 0 10px currentColor;
+}
+.flask.f1 .liquid { background: linear-gradient(#30d0ff, #1070cc); color: #30d0ff; }
+.flask.f2 .liquid { background: linear-gradient(#ff6090, #cc1050); color: #ff6090; }
+.flask.f3 .liquid { background: linear-gradient(#60ff90, #10cc50); color: #60ff90; }
+
+.flask.f1 { left: calc(65% - 120px); }
+.flask.f2 { left: calc(65% - 22px);  }
+.flask.f3 { left: calc(65% + 76px);  }
+
+/* Пузырьки внутри колб */
+.flask .bubble {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 50%;
+    animation: rise 3s linear infinite;
+}
+.flask .bubble:nth-child(2) { left: 25%; width: 6px; height: 6px; animation-delay: 0s;   bottom: 5px; }
+.flask .bubble:nth-child(3) { left: 55%; width: 5px; height: 5px; animation-delay: 0.8s; bottom: 5px; }
+.flask .bubble:nth-child(4) { left: 40%; width: 7px; height: 7px; animation-delay: 1.6s; bottom: 5px; }
+
+@keyframes rise {
+    0%   { bottom: 5px;  transform: scale(0.6); opacity: 1; }
+    80%  { opacity: 1; }
+    100% { bottom: 85%;  transform: scale(1.5); opacity: 0; }
+}
+
+/* Часы */
+.clock {
+    position: absolute;
+    top: 150px; right: 250px;
+    width: 120px; height: 200px;
+    border: 6px solid #b88a4a;
+    border-radius: 10px 10px 60px 60px / 10px 10px 80px 80px;
+    background: #f5e6c0;
+}
+.clock::before {
+    content: '';
+    position: absolute;
+    top: 15px; left: 50%;
+    transform: translateX(-50%);
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: #fff8e0;
+    border: 3px solid #8a5a20;
+}
+
+/* Деления на циферблате */
+.clock .tick {
+    position: absolute;
+    top: 55px; left: 50%;
+    width: 2px; height: 8px;
+    background: #8a5a20;
+    transform-origin: center 0;
+    margin-left: -1px;
+}
+.clock .tick:nth-child(1)  { transform: translateX(-50%) rotate(0deg)   translateY(-34px); }
+.clock .tick:nth-child(2)  { transform: translateX(-50%) rotate(30deg)  translateY(-34px); }
+.clock .tick:nth-child(3)  { transform: translateX(-50%) rotate(60deg)  translateY(-34px); }
+.clock .tick:nth-child(4)  { transform: translateX(-50%) rotate(90deg)  translateY(-34px); }
+.clock .tick:nth-child(5)  { transform: translateX(-50%) rotate(120deg) translateY(-34px); }
+.clock .tick:nth-child(6)  { transform: translateX(-50%) rotate(150deg) translateY(-34px); }
+.clock .tick:nth-child(7)  { transform: translateX(-50%) rotate(180deg) translateY(-34px); }
+.clock .tick:nth-child(8)  { transform: translateX(-50%) rotate(210deg) translateY(-34px); }
+.clock .tick:nth-child(9)  { transform: translateX(-50%) rotate(240deg) translateY(-34px); }
+.clock .tick:nth-child(10) { transform: translateX(-50%) rotate(270deg) translateY(-34px); }
+.clock .tick:nth-child(11) { transform: translateX(-50%) rotate(300deg) translateY(-34px); }
+.clock .tick:nth-child(12) { transform: translateX(-50%) rotate(330deg) translateY(-34px); }
+
+/* Стрелки часов */
+.clock .hand {
+    position: absolute;
+    left: 50%;
+    transform-origin: bottom center;
+    border-radius: 2px;
+    z-index: 5;
+}
+.clock .hand.hour {
+    width: 4px; height: 20px;
+    margin-left: -2px;
+    top: 35px;          
+    background: #333;
+    animation: rotateHand 720s linear infinite;
+}
+.clock .hand.minute {
+    width: 3px; height: 28px;
+    margin-left: -1.5px;
+    top: 27px;
+    background: #555;
+    animation: rotateHand 60s linear infinite;
+}
+.clock .hand.second {
+    width: 1.5px; height: 32px;
+    margin-left: -0.75px;
+    top: 23px;
+    background: #c00;
+    animation: rotateHand 6s steps(60) infinite;
+}
+.clock .hand.center-dot {
+    width: 8px; height: 8px;
+    margin-left: -4px;
+    top: 51px;
+    background: #333;
+    border-radius: 50%;
+    animation: none;
+}
+
+@keyframes rotateHand {
+    to { transform: rotate(360deg); }
+}
+
+/* Маятник */
+.pendulum {
+    position: absolute;
+    top: 100px; left: 50%;
+    width: 4px; height: 90px;
+    background: #8a5a20;
+    transform-origin: top center;
+    transform: translateX(-50%);
+    animation: swing 2s ease-in-out infinite;
+}
+.pendulum::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 50%;
+    transform: translateX(-50%);
+    width: 30px; height: 30px;
+    background: radial-gradient(#ffd700, #b8860b);
+    border-radius: 50%;
+    box-shadow: 0 0 20px #ffd700;
+}
+@keyframes swing {
+    0%, 100% { transform: translateX(-50%) rotate(-25deg); }
+    50%      { transform: translateX(-50%) rotate(25deg);  }
+}
+
+/*  Искра  */
+.spark {
+    position: absolute;
+    top: 175px; right: 165px;
+    width: 10px; height: 10px;
+    background: #ffff80;
+    border-radius: 50%;
+    box-shadow: 0 0 20px #ffff00, 0 0 40px #ff8800;
+    animation: spark 1.5s ease-in-out infinite;
+}
+@keyframes spark {
+    0%, 70%, 100% { opacity: 0; transform: scale(0);   }
+    80%           { opacity: 1; transform: scale(2.5); }
+}
+
+/*  Питомец  */
+.pet {
+    position: absolute;
+    bottom: 60px; left: 0;
+    width: 120px; height: 80px;
+    animation: petMove 10s ease-in-out infinite,
+               petGlow 1.5s ease-in-out infinite;
+}
+.pet .body {
+    position: absolute;
+    bottom: 15px; left: 20px;
+    width: 75px; height: 40px;
+    background: linear-gradient(#e0e0e0, #a0a0a0);
+    border-radius: 40% 40% 30% 30%;
+    box-shadow: inset 0 -6px 8px #00000033;
+}
+.pet .head {
+    position: absolute;
+    bottom: 45px; left: 5px;
+    width: 40px; height: 30px;
+    background: linear-gradient(#333, #111);
+    border-radius: 60% 60% 40% 40%;
+    box-shadow: inset 0 -3px 5px #00000088;
+}
+.pet .head::before {
+    content: '';
+    position: absolute;
+    top: 12px; left: 12px;
+    width: 8px; height: 8px;
+    background: #0ff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #0ff;
+}
+.pet .ear {
+    position: absolute;
+    bottom: 68px; left: 12px;
+    width: 14px; height: 18px;
+    background: #555;
+    border-radius: 50% 50% 20% 20%;
+}
+.pet .ear.r { left: 28px; }
+.pet .tail {
+    position: absolute;
+    bottom: 45px; right: 10px;
+    width: 20px; height: 6px;
+    background: #777;
+    border-radius: 3px;
+    transform: rotate(-20deg);
+    transform-origin: left center;
+    animation: wag 0.5s ease-in-out infinite alternate;
+}
+@keyframes wag {
+    from { transform: rotate(-30deg); }
+    to   { transform: rotate(30deg);  }
+}
+.pet .paw {
+    position: absolute;
+    bottom: 0;
+    width: 14px; height: 20px;
+    background: #666;
+    border-radius: 4px;
+}
+.pet .paw.p1 { left: 25px; }
+.pet .paw.p2 { left: 45px; }
+.pet .paw.p3 { left: 65px; }
+.pet .paw.p4 { left: 80px; }
+@keyframes petMove {
+    0%   { transform: translateX(0); }
+    50%  { transform: translateX(90vw); }
+    100% { transform: translateX(0); }
+}
+@keyframes petGlow {
+    0%, 100% { filter: drop-shadow(0 0 5px #0f0)  brightness(1);   }
+    50%      { filter: drop-shadow(0 0 25px #0f0) brightness(1.4); }
+}

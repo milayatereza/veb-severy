@@ -1,0 +1,456 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  background: #87CEEB; 
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+}
+
+/* НЕБО И ОБЛАКА  */
+.cloud {
+  position: absolute;
+  background: white;
+  border-radius: 50px;
+  opacity: 0.9;
+}
+
+.cloud::before, .cloud::after {
+  content: '';
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+}
+
+.cloud-1 {
+  width: 120px;
+  height: 40px;
+  top: 80px;
+  animation: moveCloud 20s linear infinite;
+}
+
+.cloud-1::before {
+  width: 50px;
+  height: 50px;
+  top: -25px;
+  left: 20px;
+}
+
+.cloud-1::after {
+  width: 70px;
+  height: 60px;
+  top: -30px;
+  left: 50px;
+}
+
+.cloud-2 {
+  width: 160px;
+  height: 50px;
+  top: 150px;
+  animation: moveCloud 30s linear infinite;
+  animation-delay: -10s;
+}
+
+.cloud-2::before {
+  width: 60px;
+  height: 60px;
+  top: -30px;
+  left: 30px;
+}
+
+.cloud-2::after {
+  width: 80px;
+  height: 70px;
+  top: -35px;
+  left: 70px;
+}
+
+@keyframes moveCloud {
+  from {
+    left: -200px;
+  }
+  to {
+    left: 110vw;
+  }
+}
+
+/*  ГОРОД НА ФОНЕ  */
+.city {
+  position: absolute;
+  bottom: 200px;
+  width: 100%;
+  height: 200px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+}
+
+.building {
+  background: #555;
+  border-radius: 5px 5px 0 0;
+}
+
+.building-1 {
+  width: 80px;
+  height: 150px;
+  background: #666;
+}
+
+.building-2 {
+  width: 100px;
+  height: 200px;
+  background: #444;
+}
+
+.building-3 {
+  width: 70px;
+  height: 120px;
+  background: #777;
+}
+
+.building-4 {
+  width: 120px;
+  height: 180px;
+  background: #555;
+}
+
+.building-5 {
+  width: 90px;
+  height: 140px;
+  background: #666;
+}
+
+/*  ДОРОГА  */
+.road {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 200px;
+  background: #333;
+  border-top: 5px solid #555;
+}
+
+.road-line {
+  position: absolute;
+  top: 50%;
+  width: 80px;
+  height: 10px;
+  background: white;
+  border-radius: 5px;
+  transform: translateY(-50%);
+  animation: moveLine 1s linear infinite;
+}
+
+.road-line:nth-child(1) { left: 0; }
+.road-line:nth-child(2) { left: 200px; }
+.road-line:nth-child(3) { left: 400px; }
+.road-line:nth-child(4) { left: 600px; }
+.road-line:nth-child(5) { left: 800px; }
+.road-line:nth-child(6) { left: 1000px; }
+.road-line:nth-child(7) { left: 1200px; }
+.road-line:nth-child(8) { left: 1400px; }
+.road-line:nth-child(9) { left: 1600px; }
+
+
+@keyframes moveLine {
+  from {
+    transform: translateY(-50%) translateX(0);
+  }
+  to {
+    transform: translateY(-50%) translateX(-200px);
+  }
+}
+
+/* МАШИНА  */
+.car {
+  position: absolute;
+  bottom: 130px;
+  left: 100px;
+  width: 200px;
+  height: 80px;
+  animation: carBounce 0.5s ease-in-out infinite;
+}
+
+.car-body {
+  position: absolute;
+  bottom: 20px;
+  width: 200px;
+  height: 50px;
+  background: #e74c3c;
+  border-radius: 10px 10px 5px 5px;
+}
+
+.car-top {
+  position: absolute;
+  bottom: 60px;
+  left: 40px;
+  width: 120px;
+  height: 40px;
+  background: #c0392b;
+  border-radius: 20px 20px 0 0;
+}
+
+.car-window {
+  position: absolute;
+  bottom: 65px;
+  left: 50px;
+  width: 100px;
+  height: 25px;
+  background: #87CEEB;
+  border-radius: 15px 15px 0 0;
+}
+
+.wheel {
+  position: absolute;
+  bottom: 0;
+  width: 40px;
+  height: 40px;
+  background: #222;
+  border-radius: 50%;
+  border: 4px solid #555;
+  animation: wheelSpin 0.3s linear infinite;
+}
+
+.wheel::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #888;
+  transform: translateY(-50%);
+}
+
+.wheel::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: #888;
+  transform: translateX(-50%);
+}
+
+.wheel-left {
+  left: 20px;
+}
+
+.wheel-right {
+  right: 20px;
+}
+
+@keyframes carBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes wheelSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/*  СВЕТОФОР  */
+.traffic-light {
+  position: absolute;
+  bottom: 400px;
+  right: 150px;
+  width: 60px;
+  height: 160px;
+  background: #222;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  border: 3px solid #444;
+}
+
+.traffic-light::before {
+  content: '';
+  position: absolute;
+  top: -180px;
+  width: 10px;
+  height: 180px;
+  background: #444;
+}
+
+.light {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #555;
+}
+
+.light-red {
+  animation: redLight 8s infinite;
+}
+
+.light-yellow {
+  animation: yellowLight 8s infinite;
+}
+
+.light-green {
+  animation: greenLight 8s infinite;
+}
+
+@keyframes redLight {
+  0%, 37.5% {
+    background: #e74c3c;
+    box-shadow: 0 0 20px #e74c3c;
+  }
+  37.6%, 100% {
+    background: #555;
+    box-shadow: none;
+  }
+}
+
+@keyframes yellowLight {
+  0%, 37.5% {
+    background: #555;
+    box-shadow: none;
+  }
+  37.6%, 50% {
+    background: #f39c12;
+    box-shadow: 0 0 20px #f39c12;
+  }
+  50.1%, 87.5% {
+    background: #555;
+    box-shadow: none;
+  }
+  87.6%, 100% {
+    background: #f39c12;
+    box-shadow: 0 0 20px #f39c12;
+  }
+}
+
+@keyframes greenLight {
+  0%, 50% {
+    background: #555;
+    box-shadow: none;
+  }
+  50.1%, 87.5% {
+    background: #2ecc71;
+    box-shadow: 0 0 20px #2ecc71;
+  }
+  87.6%, 100% {
+    background: #555;
+    box-shadow: none;
+  }
+}
+
+/*  ПОЛИЦЕЙСКИЙ  */
+.policeman {
+  position: absolute;
+  bottom: 200px;
+  left: 400px;
+  width: 60px;
+  height: 120px;
+}
+
+.policeman-head {
+  position: absolute;
+  top: 0;
+  left: 15px;
+  width: 30px;
+  height: 30px;
+  background: #f5d0a9;
+  border-radius: 50%;
+}
+
+.policeman-hat {
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  width: 40px;
+  height: 15px;
+  background: #2c3e50;
+  border-radius: 5px 5px 0 0;
+}
+
+.policeman-body {
+  position: absolute;
+  top: 30px;
+  left: 10px;
+  width: 40px;
+  height: 60px;
+  background: #2c3e50;
+  border-radius: 5px;
+}
+
+.policeman-legs {
+  position: absolute;
+  top: 90px;
+  left: 10px;
+  width: 40px;
+  height: 30px;
+}
+
+.policeman-legs::before,
+.policeman-legs::after {
+  content: '';
+  position: absolute;
+  width: 15px;
+  height: 30px;
+  background: #1a252f;
+}
+
+.policeman-legs::before {
+  left: 0;
+}
+
+.policeman-legs::after {
+  right: 0;
+}
+
+.policeman-arm {
+  position: absolute;
+  top: 35px;
+  right: -10px;
+  width: 15px;
+  height: 50px;
+  background: #2c3e50;
+  border-radius: 10px;
+  transform-origin: top center;
+  animation: armWave 1s ease-in-out infinite;
+}
+
+.baton {
+  position: absolute;
+  top: 45px;
+  left: -3px;
+  width: 8px;
+  height: 30px;
+  background: repeating-linear-gradient(
+    45deg,
+    #fff,
+    #fff 5px,
+    #000 5px,
+    #000 10px
+  );
+  border-radius: 3px;
+}
+
+@keyframes armWave {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(270deg);
+  }
+}

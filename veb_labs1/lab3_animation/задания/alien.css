@@ -1,0 +1,402 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+}
+
+/* ЗВЁЗДЫ */
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+}
+
+.star-1 {
+  width: 3px;
+  height: 3px;
+  top: 10%;
+  left: 15%;
+}
+
+.star-2 {
+  width: 2px;
+  height: 2px;
+  top: 20%;
+  left: 45%;
+}
+
+.star-3 {
+  width: 4px;
+  height: 4px;
+  top: 8%;
+  left: 70%;
+}
+
+.star-4 {
+  width: 2px;
+  height: 2px;
+  top: 25%;
+  left: 85%;
+}
+
+.star-5 {
+  width: 3px;
+  height: 3px;
+  top: 15%;
+  left: 30%;
+}
+
+.star-6 {
+  width: 2px;
+  height: 2px;
+  top: 30%;
+  left: 55%;
+}
+
+.star-7 {
+  width: 3px;
+  height: 3px;
+  top: 5%;
+  left: 90%;
+}
+
+.star-8 {
+  width: 2px;
+  height: 2px;
+  top: 18%;
+  left: 5%;
+}
+
+/*  ПЛАНЕТА  */
+.planet {
+  position: absolute;
+  top: 15%;
+  right: 10%;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle at 30% 30%, #ff6b9d, #c44569);
+  border-radius: 50%;
+  box-shadow: 0 0 40px rgba(255, 107, 157, 0.5);
+}
+
+.planet::before {
+  content: '';
+  position: absolute;
+  top: 30px;
+  left: 40px;
+  width: 30px;
+  height: 20px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 50%;
+}
+
+.planet::after {
+  content: '';
+  position: absolute;
+  top: 80px;
+  left: 60px;
+  width: 20px;
+  height: 15px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 50%;
+}
+
+/* ПОВЕРХНОСТЬ ПЛАНЕТЫ С КРАТЕРАМИ  */
+.surface {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 35%;
+  background: linear-gradient(to bottom, #4a1e6b, #2d1245);
+  border-radius: 50% 50% 0 0 / 30px 30px 0 0;
+}
+
+.crater {
+  position: absolute;
+  background: radial-gradient(circle at 40% 40%, #3a1555, #1a0a2e);
+  border-radius: 50%;
+  box-shadow: inset 3px 3px 8px rgba(0,0,0,0.6);
+}
+
+.crater-1 {
+  width: 80px;
+  height: 40px;
+  bottom: 20%;
+  left: 10%;
+}
+
+.crater-2 {
+  width: 60px;
+  height: 30px;
+  bottom: 15%;
+  left: 40%;
+}
+
+.crater-3 {
+  width: 100px;
+  height: 50px;
+  bottom: 25%;
+  right: 20%;
+}
+
+.crater-4 {
+  width: 50px;
+  height: 25px;
+  bottom: 10%;
+  right: 40%;
+}
+
+/*  НЛО  */
+.ufo {
+  position: absolute;
+  top: 20%;
+  left: 20%;
+  width: 180px;
+  height: 100px;
+}
+
+.ufo-body {
+  position: absolute;
+  bottom: 0;
+  width: 180px;
+  height: 50px;
+  background: linear-gradient(to bottom, #c0c0c0, #808080);
+  border-radius: 50%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.ufo-dome {
+  position: absolute;
+  bottom: 30px;
+  left: 55px;
+  width: 70px;
+  height: 50px;
+  background: linear-gradient(to bottom, #87CEEB, #4682B4);
+  border-radius: 50% 50% 20% 20%;
+  opacity: 0.8;
+}
+
+.ufo-light {
+  position: absolute;
+  bottom: 15px;
+  width: 12px;
+  height: 12px;
+  background: #ffeb3b;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #ffeb3b;
+}
+
+.ufo-light-1 {
+  left: 25px;
+}
+
+.ufo-light-2 {
+  left: 85px;
+}
+
+.ufo-light-3 {
+  left: 145px;
+}
+
+/* ЛУЧ НЛО */
+.beam {
+  position: absolute;
+  top: 30%;
+  left: 27%;
+  width: 80px;
+  height: 300px;
+  background: linear-gradient(to bottom, rgba(0, 255, 100, 0.6), rgba(0, 255, 100, 0));
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  transform-origin: top center;
+  z-index: 1;
+}
+
+/* ИНОПЛАНЕТЯНИН */
+.alien {
+  position: absolute;
+  bottom: 25%;
+  right: 25%;
+  width: 120px;
+  height: 180px;
+}
+
+.alien-head {
+  position: absolute;
+  top: 0;
+  left: 20px;
+  width: 80px;
+  height: 70px;
+  background: radial-gradient(circle at 30% 30%, #7fff00, #32cd32);
+  border-radius: 50% 50% 45% 45%;
+}
+
+.alien-eye {
+  position: absolute;
+  top: 20px;
+  width: 25px;
+  height: 30px;
+  background: black;
+  border-radius: 50%;
+}
+
+.alien-eye::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 8px;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+}
+
+.alien-eye-left {
+  left: 15px;
+}
+
+.alien-eye-right {
+  right: 15px;
+}
+
+.alien-antenna {
+  position: absolute;
+  top: -15px;
+  width: 4px;
+  height: 20px;
+  background: #32cd32;
+}
+
+.alien-antenna::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -4px;
+  width: 12px;
+  height: 12px;
+  background: #ff69b4;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #ff69b4;
+}
+
+.antenna-left {
+  left: 30px;
+  transform: rotate(-20deg);
+}
+
+.antenna-right {
+  right: 30px;
+  transform: rotate(20deg);
+}
+
+.alien-body {
+  position: absolute;
+  top: 60px;
+  left: 30px;
+  width: 60px;
+  height: 80px;
+  background: radial-gradient(circle at 30% 30%, #7fff00, #228b22);
+  border-radius: 40% 40% 50% 50%;
+}
+
+.alien-leg {
+  position: absolute;
+  bottom: 0;
+  width: 15px;
+  height: 40px;
+  background: #228b22;
+  border-radius: 50%;
+}
+
+.alien-leg-left {
+  left: 35px;
+}
+
+.alien-leg-right {
+  right: 35px;
+}
+
+.alien-arm {
+  position: absolute;
+  top: 70px;
+  width: 12px;
+  height: 50px;
+  background: #32cd32;
+  border-radius: 10px;
+}
+
+.alien-arm-left {
+  left: 15px;
+  transform: rotate(30deg);
+  transform-origin: top center;
+}
+
+.alien-arm-right {
+  right: 15px;
+  transform: rotate(-30deg);
+  transform-origin: top center;
+}
+
+/* ЛЕТАЮЩАЯ ЕДА (БУРГЕР) */
+.food {
+  position: absolute;
+  bottom: 30%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+}
+
+.bun-top {
+  position: absolute;
+  top: 0;
+  width: 60px;
+  height: 20px;
+  background: linear-gradient(to bottom, #d2691e, #8b4513);
+  border-radius: 30px 30px 5px 5px;
+}
+
+.bun-top::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 10px;
+  width: 5px;
+  height: 5px;
+  background: #f5deb3;
+  border-radius: 50%;
+  box-shadow: 15px 0 0 #f5deb3, 30px 5px 0 #f5deb3;
+}
+
+.lettuce {
+  position: absolute;
+  top: 18px;
+  width: 60px;
+  height: 8px;
+  background: #32cd32;
+  border-radius: 5px;
+}
+
+.patty {
+  position: absolute;
+  top: 25px;
+  width: 60px;
+  height: 12px;
+  background: #5c3317;
+  border-radius: 3px;
+}
+
+.bun-bottom {
+  position: absolute;
+  top: 36px;
+  width: 60px;
+  height: 18px;
+  background: linear-gradient(to bottom, #8b4513, #654321);
+  border-radius: 5px 5px 20px 20px;
+}

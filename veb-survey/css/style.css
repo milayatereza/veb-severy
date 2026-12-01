@@ -1,0 +1,257 @@
+*, *::before, *::after {
+  box-sizing: border-box;  
+}
+
+body {
+  font-family: "Nunito", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #333;
+  background-color: #fdf6f9;
+  padding-bottom: 60px;   
+}
+
+a {
+  color: #c2185b;
+  text-decoration: none;
+}
+
+h1 {
+  color: #78063f;
+  text-align: center;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+h2 {
+  color: #a80a59;
+  font-size: 26px;
+  margin: 0 0 12px;
+}
+
+img {
+  border: 2px solid #c2185b;
+  border-radius: 12px;
+  max-width: 100%;        
+  height: auto;
+}
+
+.card {
+  background-color: #ffffff;
+  border: 1px solid #f3c1d6;   
+  border-radius: 16px;         
+  padding: 20px;               
+  margin-bottom: 20px;    
+  min-height: 120px;      
+  position: relative;    
+}
+
+footer {
+  text-align: center;
+  color: #60555f;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #fdf6f9;
+  border-top: 1px solid #f3c1d6;
+  z-index: 10;
+}
+
+footer p {
+  margin: 0;
+  padding: 12px;
+}
+
+main {
+  max-width: 900px;       
+  margin: 0 auto;         
+}
+
+nav ul {
+  list-style: none;       
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+nav li {
+  display: inline-block; 
+  margin: 0 12px;
+}
+
+.badge {
+  position: absolute;    
+  top: 12px;
+  right: 12px;
+  background-color: #c2185b;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 4px 12px;
+  z-index: 1;             
+}
+
+ol {
+  margin: 0;               
+  padding-left: 24px;
+}
+
+header {
+  padding: 24px 16px 16px;   
+}
+
+nav {
+  margin-bottom: 20px;       
+}
+
+.photo {
+  margin: 0;
+  max-width: 400px;
+}
+
+.photo img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;     
+}
+
+figcaption {
+  font-size: 15px;
+  color: #60555f;
+  margin-top: 8px;
+}
+
+fieldset {
+  border: 1px solid #f3c1d6;
+  border-radius: 12px;
+  margin: 0 0 20px;
+  padding: 16px;
+}
+
+legend {
+  font-weight: 700;
+  color: #a80a59;
+  padding: 0 8px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field-title {
+  display: block;
+  font-weight: 700;
+}
+
+label {
+  display: block;       /* подпись на своей строке */
+  margin-bottom: 4px;
+}
+
+.input {
+  width: 100%;
+  padding: 10px;
+  font: inherit;        /* взять шрифт у страницы, а не стандартный браузерный */
+  border: 1px solid #f3c1d6;
+  border-radius: 8px;
+}
+
+.btn {
+  font: inherit;
+  color: #ffffff;
+  background-color: #c2185b;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  color: #c2185b;
+  background-color: #ffffff;
+  border: 1px solid #c2185b;
+}
+
+/* ---- ::selection: свой цвет выделения текста ---- */
+::selection {
+  background-color: #c2185b;
+  color: #ffffff;
+}
+
+/* ---- ссылки: hover, active, focus ---- */
+a:hover {
+  color: #78063f;
+  text-decoration: underline;
+}
+
+a:active {
+  color: #c2185b;
+}
+
+a:focus {
+  outline: 2px solid #c2185b;
+  outline-offset: 2px;
+}
+
+/* ---- кнопки ---- */
+.btn:hover {
+  background-color: #a80a59;
+}
+
+.btn:active {
+  transform: translateY(2px);      /* кнопка «нажимается» вниз */
+}
+
+.btn:focus {
+  outline: 3px solid #f3c1d6;
+}
+
+.btn-secondary:hover {
+  background-color: #fdf6f9;
+}
+
+/* ---- поля формы ---- */
+.input::placeholder {
+  color: #b08aa0;
+  font-style: italic;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #c2185b;
+  box-shadow: 0 0 0 3px #f3c1d6;
+}
+
+.input:required {
+  border-left: 4px solid #c2185b;  /* обязательные поля с акцентом слева */
+}
+
+/* ---- звёздочка у подписи обязательного поля (::after) ---- */
+.field:has(.input:required) > label::after {
+  content: " *";
+  color: #c2185b;
+}
+
+/* ---- отмеченные галочки и переключатели: подпись вычеркнута ---- */
+label:has(input:checked) {
+  text-decoration: line-through;
+  color: #8a7a85;
+}
+
+/* ---- ::before: цветок перед заголовком раздела ---- */
+h2::before {
+  content: "✿ ";
+  color: #c2185b;
+}
+
+/* ---- чётные и нечётные пункты списка ---- */
+ol li:nth-child(odd) {
+  color: #78063f;
+}
+
+ol li:nth-child(even) {
+  color: #a80a59;
+  font-style: italic;
+}
+
+

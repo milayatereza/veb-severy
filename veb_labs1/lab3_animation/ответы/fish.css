@@ -1,0 +1,368 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  background: #020814;
+}
+
+/* Фон */
+.ocean-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    #0a2a4a 0%,
+    #062040 25%,
+    #041a35 50%,
+    #021228 75%,
+    #01060f 100%
+  );
+  z-index: 0;
+}
+
+/* ЛУЧИ СВЕТА СВЕРХУ  */
+.light-ray {
+  position: absolute;
+  top: -10%;
+  width: 80px;
+  height: 120%;
+  background: linear-gradient(
+    to bottom,
+    rgba(120, 220, 255, 0.35),
+    rgba(120, 220, 255, 0.12) 40%,
+    rgba(120, 220, 255, 0) 80%
+  );
+  clip-path: polygon(40% 0%, 60% 0%, 100% 100%, 0% 100%);
+  filter: blur(6px);
+  z-index: 1;
+  animation: rayShift 6s ease-in-out infinite alternate;
+}
+
+.ray-1 { left: 8%;  animation-delay: 0s; }
+.ray-2 { left: 28%; animation-delay: 1s; }
+.ray-3 { left: 52%; animation-delay: 2s; }
+.ray-4 { left: 74%; animation-delay: 3s; }
+
+@keyframes rayShift {
+  0%   { transform: translateX(-20px) skewX(-3deg); opacity: 0.5; }
+  100% { transform: translateX(20px) skewX(3deg);  opacity: 1; }
+}
+
+/*  КАМНИ НА ДНЕ  */
+.rock {
+  position: absolute;
+  bottom: 0;
+  background: radial-gradient(circle at 35% 25%, #3a4a5a, #1a2530);
+  border-radius: 50% 50% 20% 20%;
+  box-shadow: inset -4px -6px 12px rgba(0, 0, 0, 0.6);
+  z-index: 2;
+}
+
+.rock-1 { width: 140px; height: 70px;  left: 5%;  bottom: 0; }
+.rock-2 { width: 90px;  height: 50px;  left: 22%; bottom: 0; }
+.rock-3 { width: 180px; height: 90px;  left: 42%; bottom: 0; }
+.rock-4 { width: 110px; height: 55px;  right: 18%; bottom: 0; }
+.rock-5 { width: 70px;  height: 40px;  right: 4%;  bottom: 0; }
+
+/* ПОДВОДНАЯ ЛОДКА */
+.submarine {
+  position: absolute;
+  top: 32%;
+  left: 8%;
+  width: 220px;
+  height: 120px;
+  z-index: 5;
+  animation: submarineFloat 4s ease-in-out infinite alternate;
+}
+
+.sub-body {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  width: 180px;
+  height: 70px;
+  background: linear-gradient(to bottom, #d4af37, #8b6914);
+  border-radius: 50% 40% 40% 50% / 60% 60% 60% 60%;
+  box-shadow: inset -8px -8px 16px rgba(0, 0, 0, 0.4),
+              0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+.sub-dome {
+  position: absolute;
+  bottom: 75px;
+  left: 55px;
+  width: 70px;
+  height: 45px;
+  background: linear-gradient(to bottom, rgba(135, 206, 235, 0.9), rgba(70, 130, 180, 0.7));
+  border-radius: 50% 50% 15% 15%;
+  border: 3px solid #b8962e;
+}
+
+.sub-pipe {
+  position: absolute;
+  bottom: 90px;
+  left: 30px;
+  width: 14px;
+  height: 35px;
+  background: #8b6914;
+  border-radius: 4px 4px 0 0;
+  transform: rotate(-10deg);
+  transform-origin: bottom center;
+}
+
+.sub-window {
+  position: absolute;
+  bottom: 45px;
+  left: 130px;
+  width: 26px;
+  height: 26px;
+  background: radial-gradient(circle at 35% 35%, #aee7ff, #2a6f9e);
+  border-radius: 50%;
+  border: 4px solid #b8962e;
+  box-shadow: 0 0 10px rgba(120, 220, 255, 0.6);
+}
+
+.sub-propeller {
+  position: absolute;
+  bottom: 35px;
+  left: 178px;
+  width: 42px;
+  height: 42px;
+  z-index: 6;
+  animation: propellerSpin 0.2s linear infinite;
+}
+
+.sub-propeller::before,
+.sub-propeller::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 42px;
+  background: linear-gradient(to bottom, #e0e0e0, #888);
+  border-radius: 3px;
+  transform-origin: center;
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.sub-propeller::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+@keyframes propellerSpin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+} 
+
+@keyframes submarineFloat {
+  0%   { transform: translateY(0) rotate(-1deg); }
+  100% { transform: translateY(-18px) rotate(1deg); }
+}
+
+/*  ПУЗЫРЬКИ ОТ ЛОДКИ  */
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(150, 220, 255, 0.3));
+  border: 1px solid rgba(200, 240, 255, 0.6);
+  z-index: 4;
+  animation: bubbleRise 3s linear infinite;
+}
+
+.bubble-1 { width: 10px; height: 10px; left: 8%;  top: 12%; animation-delay: 0s; }
+.bubble-2 { width: 16px; height: 16px; left: 9%;  top: 16%; animation-delay: -0.5s; }
+.bubble-3 { width: 8px;  height: 8px;  left: 7%;  top: 20%; animation-delay: -1s; }
+.bubble-4 { width: 20px; height: 20px; left: 10%;  top: 24%; animation-delay: -1.5s; }
+.bubble-5 { width: 12px; height: 12px; left: 8%;  top: 28%; animation-delay: -2s; }
+.bubble-6 { width: 18px; height: 18px; left: 9%;  top: 32%; animation-delay: -2.5s; }
+
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-120px) scale(1.1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-320px) scale(1.6);
+    opacity: 0;
+  }
+}
+
+/*  ВОДОРОСЛИ */
+.seaweed {
+  position: absolute;
+  bottom: 0;
+  width: 18px;
+  height: 160px;
+  transform-origin: bottom center;
+  z-index: 3;
+  animation: seaweedSway 3.5s ease-in-out infinite alternate;
+}
+
+.seaweed-leaf {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, #0d4a1f, #2e8b57 50%, #4fc07a);
+  border-radius: 50% 50% 10% 10% / 30% 30% 10% 10%;
+  box-shadow: inset -3px 0 6px rgba(0, 0, 0, 0.3);
+}
+
+.seaweed-1 { left: 28%; height: 180px; animation-delay: 0s; }
+.seaweed-2 { left: 34%; height: 140px; animation-delay: 0.4s; }
+.seaweed-3 { right: 26%; height: 200px; animation-delay: 0.8s; }
+.seaweed-4 { right: 33%; height: 150px; animation-delay: 1.2s; }
+
+@keyframes seaweedSway {
+  0%   { transform: rotate(-8deg) skewX(-4deg); }
+  100% { transform: rotate(8deg)  skewX(4deg); }
+}
+
+/*  СУНДУК С СОКРОВИЩАМИ */
+.treasure-chest {
+  position: absolute;
+  bottom: 12%;
+  right: 12%;
+  width: 130px;
+  height: 100px;
+  z-index: 4;
+  animation: chestPulse 2s ease-in-out infinite alternate;
+}
+
+.chest-body {
+  position: absolute;
+  bottom: 0;
+  width: 130px;
+  height: 60px;
+  background: linear-gradient(to bottom, #8b5a2b, #5c3a18);
+  border: 4px solid #d4af37;
+  border-radius: 0 0 8px 8px;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.chest-lid {
+  position: absolute;
+  top: 0;
+  width: 130px;
+  height: 45px;
+  background: linear-gradient(to bottom, #a06a30, #7a4a20);
+  border: 4px solid #d4af37;
+  border-radius: 50% 50% 0 0 / 80% 80% 0 0;
+}
+
+.chest-lock {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 22px;
+  background: #d4af37;
+  border-radius: 4px;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+  z-index: 2;
+}
+
+.chest-glow {
+  position: absolute;
+  inset: -30px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.45), rgba(255, 215, 0, 0) 70%);
+  border-radius: 50%;
+  z-index: 1;
+  animation: glowPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes chestPulse {
+  0%   { transform: scale(1); }
+  100% { transform: scale(1.06); }
+} 
+
+@keyframes glowPulse {
+  0%   { opacity: 0.4; transform: scale(0.9); }
+  100% { opacity: 1;   transform: scale(1.15); }
+}
+
+/*  РЫБКИ  */
+.fish {
+  position: absolute;
+  width: 60px;
+  height: 30px;
+  z-index: 4;
+  animation: fishSwim 8s linear infinite;
+}
+
+.fish-body {
+  position: absolute;
+  top: 5px;
+  left: 0px;
+  width: 45px;
+  height: 20px;
+  background: linear-gradient(to bottom, #ff8c42, #e05a00);
+  border-radius: 50% 40% 40% 50% / 50% 50% 50% 50%;
+  box-shadow: inset -4px -3px 6px rgba(0, 0, 0, 0.25);
+}
+
+.fish-tail {
+  position: absolute;
+  top: 8px;
+  left: 40px;
+  width: 18px;
+  height: 14px;
+  background: #e05a00;
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+
+.fish-eye {
+  position: absolute;
+  top: 10px;
+  left: 8px;
+  width: 6px;
+  height: 6px;
+  background: #111;
+  border-radius: 50%;
+  box-shadow: inset 2px 2px 0 #fff;
+}
+
+.fish-1 { top: 25%; right: 0%; animation-delay: 0s; }
+.fish-2 { top: 45%; right: 0%; animation-delay: -2s; }
+.fish-3 { top: 65%; right: 0%; animation-delay: -4s; }
+.fish-4 { top: 80%; right: 0%; animation-delay: -6s; }
+
+@keyframes fishSwim {
+  0% {
+    transform: translateX(0vw) translateY(0) scaleX(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  25% {
+    transform: translateX(-25px) translateY(-20px) scaleX(1);
+  }
+  50% {
+    transform: translateX(-55vw) translateY(15px) scaleX(1);
+  }
+  75% {
+    transform: translateX(-80vw) translateY(-10px) scaleX(1);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-115vw) translateY(0) scaleX(1);
+    opacity: 0;
+  }
+}
