@@ -1,0 +1,33 @@
+# Заметки для будущих Клодов (читай первым!)
+
+## Правила работы с владелицей проекта
+- Тариф бесплатный, квоты малы: делай работу ПО ЧАСТЯМ, после каждой части коммить, пушить и обновлять этот файл.
+- Делать строго ПО МЕТОДИЧКЕ (PDF в `veb_labs1/*/*.pdf`, задания преподавателя в `*.md` рядом). НЕ усложнять: владелица защищает работу и должна уметь объяснить каждую строку.
+- Язык общения и комментариев в коде: русский. Код простой, с короткими комментариями «зачем».
+- PDF-методички сканированные (текстового слоя нет, русского OCR нет): читать их надо глазами, растеризуя `pdftoppm -r 150 -png`.
+- Токен GitHub в репозиторий и в git-конфиг не записывать.
+
+## Проект
+Сайт «Сервис анкетирования», папка `veb-survey/`. Тема: анкеты (кино, музыка, животные, отзыв).
+Страницы: `index.html`, `form.html` (регистрация), `questions/` (каталог, 4 анкеты, thanks), `css/` (normalize + style), `js/` (survey.js, thanks.js), `img/survey.jpg`.
+
+## Лаба 1 (veb_labs1/lab1_page_layout): статус по пунктам
+- [x] Лаба 3, основы CSS: шрифт Nunito (Google Fonts, кириллица), font-size/weight, line-height, text-align, color, background-color, text-decoration, border/border-radius, normalize.css + style.css
+- [x] Лаба 4, позиционирование: `box-sizing: border-box`, max-width/min-height, relative + absolute (значок `.badge` в карточке), fixed (footer), z-index
+- [x] Лаба 6, изображения: `figure/figcaption`, `img` с width/height, `object-fit: cover`, jpg
+- [x] Лаба 7, ссылки и формы: mailto/tel, `form.html` (имя, дата рождения, пол, пароль, email, телефон, время связи), две `fieldset`, placeholder, required, label, кнопки с иконками-символами (✔ ✖ 🔑), disabled-кнопка
+- [x] Лаба 8, псевдоклассы/элементы: `::selection`, hover/active/focus, `:checked` (вычёркивание), `:required`, `:disabled/:enabled`, nth-child odd/even, `first-of-type/last-of-type`, `::first-letter`, `::first-line`, `::marker`, `::before`, `::after`, `::placeholder`, `:root`, `:link/:visited`
+- [x] Валидатор: 0 ошибок html и css (проверено W3C vnu, 1 декабря 2026)
+- [x] Код загружен на GitHub
+
+## Что дальше (не начато, выбрать вместе с владелицей)
+- Лаба 2 (flexbox/grid, `lab2_flexbox_grid/*.md`): уже есть grid в `.survey-grid` и flex в `.survey-card`; осталось ПРОКОММЕНТИРОВАТЬ в CSS, как задана сетка, свойства родителя и ребёнка.
+- Лаба 3 (анимация, `lab3_animation`): критерии в `lab9.pdf`, нужно выбрать сюжет из папки `ответы` и существенно изменить.
+- JS (`lab7_js1/js1.pdf`): в проекте уже есть простой js/survey.js и js/thanks.js (показывают ответы анкеты на странице «Спасибо» через sessionStorage). НЕ предусмотрены лабами 1-8; если покажется сложным для защиты, можно убрать вместе с подключением `<script>` и блоком `#result` в thanks.html.
+
+## Проверка валидатором
+```
+npm i vnu-jar --prefix /tmp/vnu
+java -jar /tmp/vnu/node_modules/vnu-jar/build/dist/vnu.jar --also-check-css --skip-non-html --stdout *.html questions/*.html css/style.css
+```
+Пустой вывод = ошибок нет.

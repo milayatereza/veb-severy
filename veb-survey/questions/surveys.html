@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Анкеты — Сервис анкетирования</title>
+
+  <!-- шрифты подключаю ПЕРЕД стилями -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+
+  <!-- сначала normalize, потом мои стили (они должны переопределять) -->
+  <link rel="stylesheet" href="../css/normalize.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Сервис анкетирования</h1>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Главная</a></li>
+        <li><a href="../questions/surveys.html">Анкеты</a></li>
+        <li><a href="../index.html#about">О сервисе</a></li>
+        <li><a href="../index.html#steps">Как это работает</a></li>
+        <li><a href="../index.html#contacts">Контакты</a></li>
+        <li><a href="../form.html">Регистрация</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Анкеты</h2>
+      <p>Выберите анкету и ответьте на вопросы. Отвечать можно без регистрации.</p>
+    </section>
+
+    <div class="survey-grid">
+      <article class="card survey-card">
+        <span class="badge">Отдых</span>
+        <h3>Фильмы и сериалы</h3>
+        <p>Что вы смотрите в свободное время и где находите новинки.</p>
+        <p class="meta">6 вопросов · 2 минуты</p>
+        <a class="btn" href="survey-movies.html">Пройти анкету</a>
+      </article>
+      <article class="card survey-card">
+        <span class="badge">Музыка</span>
+        <h3>Какая музыка вам нравится</h3>
+        <p>Любимые жанры, исполнители и места, где вы слушаете музыку.</p>
+        <p class="meta">6 вопросов · 2 минуты</p>
+        <a class="btn" href="survey-music.html">Пройти анкету</a>
+      </article>
+      <article class="card survey-card">
+        <span class="badge">Животные</span>
+        <h3>Какие животные вам нравятся</h3>
+        <p>Кошки или собаки, питомцы и звери, которых вы мечтаете увидеть.</p>
+        <p class="meta">6 вопросов · 2 минуты</p>
+        <a class="btn" href="survey-animals.html">Пройти анкету</a>
+      </article>
+      <article class="card survey-card">
+        <span class="badge">Обратная связь</span>
+        <h3>Отзыв о сервисе</h3>
+        <p>Помогите нам стать лучше: оцените удобство сервиса и предложите идею.</p>
+        <p class="meta">6 вопросов · 1 минута</p>
+        <a class="btn" href="survey-feedback.html">Пройти анкету</a>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Сервис анкетирования</p>
+  </footer>
+</body>
+</html>

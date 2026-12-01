@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Отзыв о сервисе — Сервис анкетирования</title>
+
+  <!-- шрифты подключаю ПЕРЕД стилями -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+
+  <!-- сначала normalize, потом мои стили (они должны переопределять) -->
+  <link rel="stylesheet" href="../css/normalize.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Сервис анкетирования</h1>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Главная</a></li>
+        <li><a href="../questions/surveys.html">Анкеты</a></li>
+        <li><a href="../index.html#about">О сервисе</a></li>
+        <li><a href="../index.html#steps">Как это работает</a></li>
+        <li><a href="../index.html#contacts">Контакты</a></li>
+        <li><a href="../form.html">Регистрация</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card survey">
+      <p class="back"><a href="surveys.html">← Все анкеты</a></p>
+      <h2>Отзыв о сервисе</h2>
+      <span class="badge">Обратная связь</span>
+      <p class="lead">Помогите нам стать лучше: оцените удобство сервиса и предложите идею. Вопросов: 6, займёт примерно 1 минуту. Поля со звёздочкой обязательны.</p>
+
+      <form class="survey-form" action="thanks.html" method="get">
+        <fieldset>
+          <legend>Ваши ответы</legend>
+          <div class="field options-inline">
+            <span class="field-title required">Насколько вам удобно пользоваться сайтом?</span>
+            <span class="hint">1 — очень неудобно, 5 — очень удобно</span>
+            <label><input type="radio" name="usable" value="1" required> 1</label>
+            <label><input type="radio" name="usable" value="2"> 2</label>
+            <label><input type="radio" name="usable" value="3"> 3</label>
+            <label><input type="radio" name="usable" value="4"> 4</label>
+            <label><input type="radio" name="usable" value="5"> 5</label>
+          </div>
+          <div class="field">
+            <span class="field-title required">Как вы узнали о сервисе?</span>
+            <label><input type="radio" name="source" value="friends" required> От друзей</label>
+            <label><input type="radio" name="source" value="search"> Через поиск</label>
+            <label><input type="radio" name="source" value="social"> В соцсетях</label>
+            <label><input type="radio" name="source" value="other"> Другое</label>
+          </div>
+          <div class="field">
+            <span class="field-title">Что вам понравилось? <small>(можно несколько)</small></span>
+            <label><input type="checkbox" name="liked" value="design"> Дизайн</label>
+            <label><input type="checkbox" name="liked" value="speed"> Скорость работы</label>
+            <label><input type="checkbox" name="liked" value="forms"> Удобные формы</label>
+            <label><input type="checkbox" name="liked" value="simple"> Простота</label>
+          </div>
+          <div class="field">
+            <label for="freq">Как часто вы планируете проходить анкеты?</label>
+            <select class="input" id="freq" name="freq" required>
+              <option value="">Выберите вариант</option>
+              <option value="d">Каждый день</option>
+              <option value="w">Раз в неделю</option>
+              <option value="m">Раз в месяц</option>
+              <option value="r">Реже</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="improve">Что нужно улучшить?</label>
+            <textarea class="input" id="improve" name="improve" rows="3" placeholder="Напишите, что бы вы изменили"></textarea>
+          </div>
+          <div class="field">
+            <label for="mail">Почта для ответа <small>(необязательно)</small></label>
+            <input class="input optional" type="email" id="mail" name="mail" placeholder="anna@example.com">
+          </div>
+
+        </fieldset>
+
+        <button class="btn" type="submit">✔ Отправить ответы</button>
+        <button class="btn btn-secondary" type="reset">✖ Очистить</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Сервис анкетирования</p>
+  </footer>
+  <script src="../js/survey.js"></script>
+</body>
+</html>

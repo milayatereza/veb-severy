@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Какие животные вам нравятся — Сервис анкетирования</title>
+
+  <!-- шрифты подключаю ПЕРЕД стилями -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+
+  <!-- сначала normalize, потом мои стили (они должны переопределять) -->
+  <link rel="stylesheet" href="../css/normalize.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Сервис анкетирования</h1>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Главная</a></li>
+        <li><a href="../questions/surveys.html">Анкеты</a></li>
+        <li><a href="../index.html#about">О сервисе</a></li>
+        <li><a href="../index.html#steps">Как это работает</a></li>
+        <li><a href="../index.html#contacts">Контакты</a></li>
+        <li><a href="../form.html">Регистрация</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card survey">
+      <p class="back"><a href="surveys.html">← Все анкеты</a></p>
+      <h2>Какие животные вам нравятся</h2>
+      <span class="badge">Животные</span>
+      <p class="lead">Расскажите, каких зверей и птиц вы любите. Вопросов: 6, займёт примерно 2 минуты. Поля со звёздочкой обязательны.</p>
+
+      <form class="survey-form" action="thanks.html" method="get">
+        <fieldset>
+          <legend>Ваши ответы</legend>
+          <div class="field">
+            <span class="field-title required">Каких животных вы любите больше всего?</span>
+            <label><input type="radio" name="fav" value="cats" required> Кошек</label>
+            <label><input type="radio" name="fav" value="dogs"> Собак</label>
+            <label><input type="radio" name="fav" value="birds"> Птиц</label>
+            <label><input type="radio" name="fav" value="wild"> Диких животных</label>
+            <label><input type="radio" name="fav" value="sea"> Морских обитателей</label>
+            <label><input type="radio" name="fav" value="all"> Люблю всех одинаково</label>
+          </div>
+          <div class="field">
+            <span class="field-title">Каких животных вы хотели бы увидеть вживую? <small>(можно несколько)</small></span>
+            <label><input type="checkbox" name="see" value="panda"> Панду</label>
+            <label><input type="checkbox" name="see" value="dolphin"> Дельфина</label>
+            <label><input type="checkbox" name="see" value="penguin"> Пингвина</label>
+            <label><input type="checkbox" name="see" value="fox"> Лису</label>
+            <label><input type="checkbox" name="see" value="wolf"> Волка</label>
+            <label><input type="checkbox" name="see" value="elephant"> Слона</label>
+          </div>
+          <div class="field">
+            <label for="pet">Есть ли у вас домашний питомец?</label>
+            <select class="input" id="pet" name="pet" required>
+              <option value="">Выберите вариант</option>
+              <option value="cat">Да, кошка</option>
+              <option value="dog">Да, собака</option>
+              <option value="other">Да, другой</option>
+              <option value="want">Нет, но хочу</option>
+              <option value="no">Нет и не планирую</option>
+            </select>
+          </div>
+          <div class="field options-inline">
+            <span class="field-title required">Где вам больше нравится наблюдать за животными?</span>
+            <label><input type="radio" name="watch" value="zoo" required> В зоопарке</label>
+            <label><input type="radio" name="watch" value="nature"> На природе</label>
+            <label><input type="radio" name="watch" value="video"> На видео в интернете</label>
+          </div>
+          <div class="field">
+            <label for="love">Насколько сильно вы любите животных? <small>(1 — равнодушен, 10 — обожаю)</small></label>
+            <input class="range" type="range" id="love" name="love" min="1" max="10" value="5">
+            <output class="range-value" for="love">5</output>
+          </div>
+          <div class="field">
+            <label for="story">Расскажите о вашем любимом животном</label>
+            <textarea class="input" id="story" name="story" rows="3" placeholder="Кличка, порода или забавная история"></textarea>
+          </div>
+
+        </fieldset>
+
+        <button class="btn" type="submit">✔ Отправить ответы</button>
+        <button class="btn btn-secondary" type="reset">✖ Очистить</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Сервис анкетирования</p>
+  </footer>
+  <script src="../js/survey.js"></script>
+</body>
+</html>

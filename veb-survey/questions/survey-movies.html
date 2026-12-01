@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Фильмы и сериалы — Сервис анкетирования</title>
+
+  <!-- шрифты подключаю ПЕРЕД стилями -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+
+  <!-- сначала normalize, потом мои стили (они должны переопределять) -->
+  <link rel="stylesheet" href="../css/normalize.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Сервис анкетирования</h1>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Главная</a></li>
+        <li><a href="../questions/surveys.html">Анкеты</a></li>
+        <li><a href="../index.html#about">О сервисе</a></li>
+        <li><a href="../index.html#steps">Как это работает</a></li>
+        <li><a href="../index.html#contacts">Контакты</a></li>
+        <li><a href="../form.html">Регистрация</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card survey">
+      <p class="back"><a href="surveys.html">← Все анкеты</a></p>
+      <h2>Фильмы и сериалы</h2>
+      <span class="badge">Отдых</span>
+      <p class="lead">Что вы смотрите в свободное время и где находите новинки. Вопросов: 6, займёт примерно 2 минуты. Поля со звёздочкой обязательны.</p>
+
+      <form class="survey-form" action="thanks.html" method="get">
+        <fieldset>
+          <legend>Ваши ответы</legend>
+          <div class="field">
+            <span class="field-title required">Что вы чаще смотрите?</span>
+            <label><input type="radio" name="kind" value="film" required> Фильмы</label>
+            <label><input type="radio" name="kind" value="series"> Сериалы</label>
+            <label><input type="radio" name="kind" value="anime"> Аниме</label>
+            <label><input type="radio" name="kind" value="doc"> Документальное кино</label>
+          </div>
+          <div class="field">
+            <span class="field-title">Какие жанры вам нравятся? <small>(можно несколько)</small></span>
+            <label><input type="checkbox" name="genres" value="comedy"> Комедия</label>
+            <label><input type="checkbox" name="genres" value="drama"> Драма</label>
+            <label><input type="checkbox" name="genres" value="thriller"> Триллер</label>
+            <label><input type="checkbox" name="genres" value="fantasy"> Фантастика</label>
+            <label><input type="checkbox" name="genres" value="cartoon"> Мультфильмы</label>
+          </div>
+          <div class="field">
+            <label for="weekly">Сколько времени в неделю вы смотрите кино?</label>
+            <select class="input" id="weekly" name="weekly" required>
+              <option value="">Выберите вариант</option>
+              <option value="1">До 2 часов</option>
+              <option value="2">От 2 до 5 часов</option>
+              <option value="3">От 5 до 10 часов</option>
+              <option value="4">Больше 10 часов</option>
+            </select>
+          </div>
+          <div class="field options-inline">
+            <span class="field-title required">Смотрите ли вы в одиночку или с кем-то?</span>
+            <label><input type="radio" name="company" value="alone" required> Один</label>
+            <label><input type="radio" name="company" value="friends"> С друзьями</label>
+            <label><input type="radio" name="company" value="family"> С семьёй</label>
+          </div>
+          <div class="field options-inline">
+            <span class="field-title required">Насколько важны вам отзывы других зрителей?</span>
+            <span class="hint">1 — не важны, 5 — очень важны</span>
+            <label><input type="radio" name="reviews" value="1" required> 1</label>
+            <label><input type="radio" name="reviews" value="2"> 2</label>
+            <label><input type="radio" name="reviews" value="3"> 3</label>
+            <label><input type="radio" name="reviews" value="4"> 4</label>
+            <label><input type="radio" name="reviews" value="5"> 5</label>
+          </div>
+          <div class="field">
+            <label for="advice">Какой фильм или сериал вы посоветуете другим?</label>
+            <textarea class="input" id="advice" name="advice" rows="3" placeholder="Название и пара слов почему"></textarea>
+          </div>
+
+        </fieldset>
+
+        <button class="btn" type="submit">✔ Отправить ответы</button>
+        <button class="btn btn-secondary" type="reset">✖ Очистить</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Сервис анкетирования</p>
+  </footer>
+  <script src="../js/survey.js"></script>
+</body>
+</html>

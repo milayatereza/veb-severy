@@ -1,3 +1,12 @@
+/* ---- :root — корень документа (<html>); тут храним CSS-переменные ---- */
+:root {
+  --accent: #c2185b;          /* основной розовый */
+  --accent-dark: #a80a59;     /* для заголовков и hover */
+  --accent-darker: #78063f;   /* самый тёмный */
+  --border-color: #f3c1d6;    /* цвет рамок */
+  --bg: #fdf6f9;              /* фон страницы */
+}
+
 *, *::before, *::after {
   box-sizing: border-box;  
 }
@@ -7,30 +16,30 @@ body {
   font-size: 18px;
   line-height: 1.5;
   color: #333;
-  background-color: #fdf6f9;
+  background-color: var(--bg);
   padding-bottom: 60px;   
 }
 
 a {
-  color: #c2185b;
+  color: var(--accent);
   text-decoration: none;
 }
 
 h1 {
-  color: #78063f;
+  color: var(--accent-darker);
   text-align: center;
   font-weight: 700;
   margin: 0 0 12px;
 }
 
 h2 {
-  color: #a80a59;
+  color: var(--accent-dark);
   font-size: 26px;
   margin: 0 0 12px;
 }
 
 img {
-  border: 2px solid #c2185b;
+  border: 2px solid var(--accent);
   border-radius: 12px;
   max-width: 100%;        
   height: auto;
@@ -38,7 +47,7 @@ img {
 
 .card {
   background-color: #ffffff;
-  border: 1px solid #f3c1d6;   
+  border: 1px solid var(--border-color);   
   border-radius: 16px;         
   padding: 20px;               
   margin-bottom: 20px;    
@@ -53,8 +62,8 @@ footer {
   bottom: 0;
   left: 0;
   width: 100%;
-  background-color: #fdf6f9;
-  border-top: 1px solid #f3c1d6;
+  background-color: var(--bg);
+  border-top: 1px solid var(--border-color);
   z-index: 10;
 }
 
@@ -84,7 +93,7 @@ nav li {
   position: absolute;    
   top: 12px;
   right: 12px;
-  background-color: #c2185b;
+  background-color: var(--accent);
   color: #ffffff;
   border-radius: 12px;
   padding: 4px 12px;
@@ -106,12 +115,12 @@ nav {
 
 .photo {
   margin: 0;
-  max-width: 400px;
+  max-width: 275px;      /* реальная ширина файла, чтобы не растягивать */
 }
 
 .photo img {
   width: 100%;
-  height: 240px;
+  height: 200px;
   object-fit: cover;     
 }
 
@@ -122,7 +131,7 @@ figcaption {
 }
 
 fieldset {
-  border: 1px solid #f3c1d6;
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   margin: 0 0 20px;
   padding: 16px;
@@ -130,7 +139,7 @@ fieldset {
 
 legend {
   font-weight: 700;
-  color: #a80a59;
+  color: var(--accent-dark);
   padding: 0 8px;
 }
 
@@ -152,14 +161,14 @@ label {
   width: 100%;
   padding: 10px;
   font: inherit;        /* взять шрифт у страницы, а не стандартный браузерный */
-  border: 1px solid #f3c1d6;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
 }
 
 .btn {
   font: inherit;
   color: #ffffff;
-  background-color: #c2185b;
+  background-color: var(--accent);
   border: 0;
   border-radius: 12px;
   padding: 10px 20px;
@@ -167,35 +176,43 @@ label {
 }
 
 .btn-secondary {
-  color: #c2185b;
+  color: var(--accent);
   background-color: #ffffff;
-  border: 1px solid #c2185b;
+  border: 1px solid var(--accent);
 }
 
 /* ---- ::selection: свой цвет выделения текста ---- */
 ::selection {
-  background-color: #c2185b;
+  background-color: var(--accent);
   color: #ffffff;
 }
 
-/* ---- ссылки: hover, active, focus ---- */
+/* ---- ссылки: порядок LVHA — link, visited, hover, active; потом focus ---- */
+a:link {
+  color: var(--accent);
+}
+
+a:visited {
+  color: #7b1fa2;               /* посещённая ссылка — фиолетовая */
+}
+
 a:hover {
-  color: #78063f;
+  color: var(--accent-darker);
   text-decoration: underline;
 }
 
 a:active {
-  color: #c2185b;
+  color: var(--accent);
 }
 
 a:focus {
-  outline: 2px solid #c2185b;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 /* ---- кнопки ---- */
 .btn:hover {
-  background-color: #a80a59;
+  background-color: var(--accent-dark);
 }
 
 .btn:active {
@@ -203,11 +220,11 @@ a:focus {
 }
 
 .btn:focus {
-  outline: 3px solid #f3c1d6;
+  outline: 3px solid var(--border-color);
 }
 
 .btn-secondary:hover {
-  background-color: #fdf6f9;
+  background-color: var(--bg);
 }
 
 /* ---- поля формы ---- */
@@ -218,18 +235,18 @@ a:focus {
 
 .input:focus {
   outline: none;
-  border-color: #c2185b;
-  box-shadow: 0 0 0 3px #f3c1d6;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--border-color);
 }
 
 .input:required {
-  border-left: 4px solid #c2185b;  /* обязательные поля с акцентом слева */
+  border-left: 4px solid var(--accent);  /* обязательные поля с акцентом слева */
 }
 
 /* ---- звёздочка у подписи обязательного поля (::after) ---- */
 .field:has(.input:required) > label::after {
   content: " *";
-  color: #c2185b;
+  color: var(--accent);
 }
 
 /* ---- отмеченные галочки и переключатели: подпись вычеркнута ---- */
@@ -241,17 +258,201 @@ label:has(input:checked) {
 /* ---- ::before: цветок перед заголовком раздела ---- */
 h2::before {
   content: "✿ ";
-  color: #c2185b;
+  color: var(--accent);
 }
 
 /* ---- чётные и нечётные пункты списка ---- */
 ol li:nth-child(odd) {
-  color: #78063f;
+  color: var(--accent-darker);
 }
 
 ol li:nth-child(even) {
-  color: #a80a59;
+  color: var(--accent-dark);
   font-style: italic;
 }
 
 
+
+/* ---- ::first-letter: буква-«буквица» у первого абзаца ---- */
+#about p::first-letter {
+  font-size: 1.8em;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ---- ::first-line: первая строка абзаца жирнее ---- */
+#about p::first-line {
+  font-weight: 600;
+}
+
+/* ---- ::marker: цвет и вес номера в нумерованном списке ---- */
+ol li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---- группа type: считаем только <p> среди соседей ---- */
+#contacts p:first-of-type {
+  font-weight: 700;
+}
+
+#contacts p:last-of-type {
+  margin-bottom: 0;
+}
+
+/* ---- :disabled / :enabled ---- */
+.btn:disabled {
+  background-color: #cfc3ca;
+  color: #6b5f66;
+  cursor: not-allowed;
+}
+
+.btn:enabled {
+  cursor: pointer;
+}
+
+/* ---- внешняя ссылка: стрелка через ::after, чтобы было видно, что откроется другой сайт ---- */
+a.external::after {
+  content: " ↗";
+  font-size: 0.9em;
+}
+
+/* ================= Анкеты ================= */
+
+/* кнопка-ссылка: <a class="btn"> выглядит как кнопка */
+a.btn {
+  display: inline-block;
+  color: #ffffff;
+}
+
+a.btn:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* каталог: сетка из двух колонок */
+.survey-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.survey-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 0;
+}
+
+.survey-card h3 {
+  color: var(--accent-dark);
+  font-size: 22px;
+  margin: 0 0 8px;
+  padding-right: 120px;      /* чтобы заголовок не заезжал под значок */
+}
+
+.survey-card p {
+  margin: 0 0 12px;
+}
+
+.survey-card .btn {
+  margin-top: auto;          /* кнопка прижата к низу карточки */
+}
+
+.meta {
+  color: #60555f;
+  font-size: 15px;
+}
+
+/* страница анкеты */
+.back {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.lead {
+  margin-top: 0;
+  padding-right: 120px;
+}
+
+.hint,
+small {
+  color: #60555f;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.hint {
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* звёздочка у обязательных вопросов с radio (у них нет label) */
+.field-title.required::after {
+  content: " *";
+  color: var(--accent);
+}
+
+/* ответы в одну строку (шкала 1–5, да/нет) */
+.options-inline label {
+  display: inline-block;
+  margin-right: 16px;
+}
+
+/* в анкете выбранный ответ выделяем, а не вычёркиваем */
+.survey label:has(input:checked) {
+  text-decoration: none;
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.survey input[type="radio"],
+.survey input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+.range {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.range-value {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+textarea.input {
+  resize: vertical;
+}
+
+/* необязательное поле без акцента слева */
+.input.optional {
+  border-left: 1px solid var(--border-color);
+}
+
+/* страница «Спасибо»: список ответов */
+.answers {
+  margin: 0;
+}
+
+.answers dt {
+  font-weight: 700;
+  color: var(--accent-dark);
+  margin-top: 12px;
+}
+
+.answers dd {
+  margin: 2px 0 0;
+}
+
+@media (max-width: 700px) {
+  .survey-grid {
+    grid-template-columns: 1fr;
+  }
+  .survey-card h3,
+  .lead {
+    padding-right: 0;
+    padding-top: 28px;     /* место под значок, который остаётся в углу */
+  }
+}

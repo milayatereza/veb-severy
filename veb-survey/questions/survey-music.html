@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Какая музыка вам нравится — Сервис анкетирования</title>
+
+  <!-- шрифты подключаю ПЕРЕД стилями -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+
+  <!-- сначала normalize, потом мои стили (они должны переопределять) -->
+  <link rel="stylesheet" href="../css/normalize.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Сервис анкетирования</h1>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Главная</a></li>
+        <li><a href="../questions/surveys.html">Анкеты</a></li>
+        <li><a href="../index.html#about">О сервисе</a></li>
+        <li><a href="../index.html#steps">Как это работает</a></li>
+        <li><a href="../index.html#contacts">Контакты</a></li>
+        <li><a href="../form.html">Регистрация</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card survey">
+      <p class="back"><a href="surveys.html">← Все анкеты</a></p>
+      <h2>Какая музыка вам нравится</h2>
+      <span class="badge">Музыка</span>
+      <p class="lead">Расскажите, что звучит в ваших наушниках. Вопросов: 6, займёт примерно 2 минуты. Поля со звёздочкой обязательны.</p>
+
+      <form class="survey-form" action="thanks.html" method="get">
+        <fieldset>
+          <legend>Ваши ответы</legend>
+          <div class="field">
+            <span class="field-title required">Какую музыку вы слушаете чаще всего?</span>
+            <label><input type="radio" name="main" value="pop" required> Поп</label>
+            <label><input type="radio" name="main" value="rock"> Рок</label>
+            <label><input type="radio" name="main" value="rap"> Хип-хоп и рэп</label>
+            <label><input type="radio" name="main" value="electro"> Электронную</label>
+            <label><input type="radio" name="main" value="classic"> Классическую</label>
+            <label><input type="radio" name="main" value="jazz"> Джаз и блюз</label>
+          </div>
+          <div class="field">
+            <span class="field-title">Какие жанры вам нравятся? <small>(можно несколько)</small></span>
+            <label><input type="checkbox" name="genres" value="pop"> Поп</label>
+            <label><input type="checkbox" name="genres" value="rock"> Рок</label>
+            <label><input type="checkbox" name="genres" value="rap"> Рэп</label>
+            <label><input type="checkbox" name="genres" value="electro"> Электроника</label>
+            <label><input type="checkbox" name="genres" value="classic"> Классика</label>
+            <label><input type="checkbox" name="genres" value="jazz"> Джаз</label>
+            <label><input type="checkbox" name="genres" value="indie"> Инди</label>
+            <label><input type="checkbox" name="genres" value="kpop"> K-pop</label>
+          </div>
+          <div class="field">
+            <label for="daily">Сколько времени в день вы слушаете музыку?</label>
+            <select class="input" id="daily" name="daily" required>
+              <option value="">Выберите вариант</option>
+              <option value="1">Меньше часа</option>
+              <option value="2">От 1 до 3 часов</option>
+              <option value="3">От 3 до 6 часов</option>
+              <option value="4">Почти весь день</option>
+            </select>
+          </div>
+          <div class="field options-inline">
+            <span class="field-title required">Где вы чаще всего слушаете музыку?</span>
+            <label><input type="radio" name="where" value="home" required> Дома</label>
+            <label><input type="radio" name="where" value="road"> В дороге</label>
+            <label><input type="radio" name="where" value="work"> За учёбой или работой</label>
+            <label><input type="radio" name="where" value="live"> На концертах</label>
+          </div>
+          <div class="field">
+            <label for="importance">Насколько музыка важна в вашей жизни? <small>(1 — совсем не важна, 10 — очень важна)</small></label>
+            <input class="range" type="range" id="importance" name="importance" min="1" max="10" value="5">
+            <output class="range-value" for="importance">5</output>
+          </div>
+          <div class="field">
+            <label for="artist">Кто ваш любимый исполнитель или группа?</label>
+            <textarea class="input" id="artist" name="artist" rows="3" placeholder="Имя исполнителя и любимая песня"></textarea>
+          </div>
+
+        </fieldset>
+
+        <button class="btn" type="submit">✔ Отправить ответы</button>
+        <button class="btn btn-secondary" type="reset">✖ Очистить</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Сервис анкетирования</p>
+  </footer>
+  <script src="../js/survey.js"></script>
+</body>
+</html>
