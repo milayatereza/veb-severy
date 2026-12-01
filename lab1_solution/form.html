@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация — Сервис анкетирования</title>
+
+  <!-- шрифты подключаю ПЕРЕД стилями -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+
+  <!-- сначала normalize, потом мои стили (они должны переопределять) -->
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Сервис анкетирования</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="index.html#about">О сервисе</a></li>
+        <li><a href="index.html#steps">Как это работает</a></li>
+        <li><a href="index.html#contacts">Контакты</a></li>
+        <li><a href="form.html">Регистрация</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Регистрация</h2>
+
+      <form action="#" method="post">
+
+        <fieldset>
+          <legend>Личная информация</legend>
+
+          <div class="field">
+            <label for="name">Имя</label>
+            <input class="input" type="text" id="name" name="name"
+                   placeholder="Анна" required>
+          </div>
+
+          <div class="field">
+            <label for="birth">Дата рождения</label>
+            <input class="input" type="date" id="birth" name="birth">
+          </div>
+
+          <div class="field">
+            <span class="field-title">Пол</span>
+            <label><input type="radio" name="gender" value="female"> Женский</label>
+            <label><input type="radio" name="gender" value="male"> Мужской</label>
+          </div>
+
+          <div class="field">
+            <label for="password">Пароль</label>
+            <input class="input" type="password" id="password" name="password"
+                   placeholder="Не короче 8 символов" minlength="8" required>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Контактные данные</legend>
+
+          <div class="field">
+            <label for="email">Электронная почта</label>
+            <input class="input" type="email" id="email" name="email"
+                   placeholder="anna@example.com" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">Телефон</label>
+            <input class="input" type="tel" id="phone" name="phone"
+                   placeholder="+7 (999) 123-45-67">
+          </div>
+
+          <div class="field">
+            <span class="field-title">Удобное время для связи</span>
+            <label><input type="checkbox" name="time" value="morning"> Утро</label>
+            <label><input type="checkbox" name="time" value="day"> День</label>
+            <label><input type="checkbox" name="time" value="evening"> Вечер</label>
+            <label><input type="checkbox" name="time" value="night"> Ночь</label>
+          </div>
+        </fieldset>
+
+        <button class="btn" type="submit">Зарегистрироваться</button>
+        <button class="btn btn-secondary" type="reset">Очистить</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Сервис анкетирования</p>
+  </footer>
+</body>
+</html>

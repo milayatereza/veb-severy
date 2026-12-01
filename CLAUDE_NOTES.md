@@ -11,11 +11,16 @@
 Сайт «Сервис анкетирования», папка `veb-survey/`. Тема: анкеты (кино, музыка, животные, отзыв).
 Страницы: `index.html`, `form.html` (регистрация), `questions/` (каталог, 4 анкеты, thanks), `css/` (normalize + style), `js/` (survey.js, thanks.js), `img/survey.jpg`.
 
+## ГОТОВОЕ РЕШЕНИЕ ЛАБЫ 1: папка `lab1_solution/`
+Только то, что нужно по заданию: `index.html`, `form.html`, `css/` (normalize + style), `img/survey.jpg`. Без анкет и JS. Валидатор: 0 ошибок.
+Иконки на кнопках владелица убрала намеренно (хотя в lab7.pdf есть пункт «кнопкам использовать текст и подходящие иконки»). Кнопку «Войти через Госуслуги» не возвращать.
+В lab1_solution нет живого примера `:disabled` (правило в CSS есть, элемента нет).
+
 ## Лаба 1 (veb_labs1/lab1_page_layout): статус по пунктам
 - [x] Лаба 3, основы CSS: шрифт Nunito (Google Fonts, кириллица), font-size/weight, line-height, text-align, color, background-color, text-decoration, border/border-radius, normalize.css + style.css
 - [x] Лаба 4, позиционирование: `box-sizing: border-box`, max-width/min-height, relative + absolute (значок `.badge` в карточке), fixed (footer), z-index
 - [x] Лаба 6, изображения: `figure/figcaption`, `img` с width/height, `object-fit: cover`, jpg
-- [x] Лаба 7, ссылки и формы: mailto/tel, `form.html` (имя, дата рождения, пол, пароль, email, телефон, время связи), две `fieldset`, placeholder, required, label, кнопки с иконками-символами (✔ ✖ 🔑), disabled-кнопка
+- [x] Лаба 7, ссылки и формы: mailto/tel, `form.html` (имя, дата рождения, пол, пароль, email, телефон, время связи), две `fieldset`, placeholder, required, label, кнопки только с текстом (иконки и кнопку «Госуслуги» владелица попросила убрать)
 - [x] Лаба 8, псевдоклассы/элементы: `::selection`, hover/active/focus, `:checked` (вычёркивание), `:required`, `:disabled/:enabled`, nth-child odd/even, `first-of-type/last-of-type`, `::first-letter`, `::first-line`, `::marker`, `::before`, `::after`, `::placeholder`, `:root`, `:link/:visited`
 - [x] Валидатор: 0 ошибок html и css (проверено W3C vnu, 1 декабря 2026)
 - [x] Код загружен на GitHub
